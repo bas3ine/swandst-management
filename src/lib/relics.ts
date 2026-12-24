@@ -1,3 +1,4 @@
+import { TIERS, classFactor, statTier, type ClassId } from "@/lib/classes";
 import relicData from "@/data/relics.json";
 
 export const KINGDOMS = ["forest", "mountain", "water"] as const;
@@ -89,10 +90,10 @@ const STAT_INFO: Record<string, { th: string; group: StatGroup }> = {
   DmgAddPercent: { th: "เพิ่มดาเมจ %", group: "offense" },
   CritRatePercent: { th: "อัตราคริ %", group: "offense" },
   CritPowerPercent: { th: "ดาเมจคริ %", group: "offense" },
-  BlockAvoidPercent: { th: "เจาะบล็อก %", group: "offense" },
-  KongFuMaster: { th: "ชำนาญวิชา", group: "offense" },
+  BlockAvoidPercent: { th: "แม่นยำ % (เจาะบล็อก)", group: "offense" },
+  KongFuMaster: { th: "ชำนาญกายภาพ", group: "offense" },
   ElementMaster: { th: "ชำนาญธาตุ", group: "offense" },
-  EffectRate: { th: "แม่นยำสถานะ", group: "offense" },
+  EffectRate: { th: "ติดสถานะ", group: "offense" },
   Defence: { th: "ป้องกัน", group: "defense" },
   BaseDefencePercent: { th: "ป้องกัน %", group: "defense" },
   MaxHp: { th: "HP", group: "defense" },
@@ -100,7 +101,7 @@ const STAT_INFO: Record<string, { th: string; group: StatGroup }> = {
   DmgReducePercent: { th: "ลดดาเมจ %", group: "defense" },
   BlockPercent: { th: "บล็อก %", group: "defense" },
   CritAvoidPercent: { th: "ต้านคริ %", group: "defense" },
-  KongFuResistance: { th: "ต้านวิชา", group: "defense" },
+  KongFuResistance: { th: "ต้านกายภาพ", group: "defense" },
   ElementResistance: { th: "ต้านธาตุ", group: "defense" },
   EffectDodge: { th: "ต้านสถานะ", group: "defense" },
   CureAddPercent: { th: "เพิ่มการรักษา %", group: "defense" },
@@ -143,12 +144,14 @@ export const BANNERS: readonly Banner[] = [
 
 export const ELEMENTAL_RATES: Partial<Record<Rarity, number>> = { epic: 0.85, legendary: 0.12, mythic: 0.03 };
 
-export type Focus = "balanced" | "damage" | "defense";
+/** Minimum class-priority tier a relic's main stat must reach; "all" disables the check. */
+export type MinTier = "all" | "S" | "A" | "B";
 
-export const FOCUS_INFO: Record<Focus, string> = {
-  balanced: "สมดุล",
-  damage: "เน้นดาเมจก่อน",
-  defense: "เน้นถึก/ป้องกันก่อน",
+export const MIN_TIER_INFO: Record<MinTier, string> = {
+  all: "ทุกระดับ",
+  S: "เฉพาะสำคัญมาก",
+  A: "สำคัญขึ้นไป",
+  B: "พอใช้ขึ้นไป",
 };
 
 export interface RelicFilters {
@@ -156,31 +159,29 @@ export interface RelicFilters {
   statGroup: StatGroup | "all";
   mainStat: string;
   elementStat: ElementStat | "all";
+  minTier: MinTier;
 }
 
-export const DEFAULT_FILTERS: RelicFilters = { elements: [], statGroup: "all", mainStat: "all", elementStat: "all" };
+export const DEFAULT_FILTERS: RelicFilters = {
+  elements: [],
+  statGroup: "all",
+  mainStat: "all",
+  elementStat: "all",
+  minTier: "all",
+};
 
-export const matchesFilters = (relic: Relic, filters: RelicFilters): boolean =>
+const meetsTier = (relic: Relic, minTier: MinTier, classes: readonly ClassId[]): boolean => {
+  if (minTier === "all") return true;
+  const tier = statTier(relic.mainStat, classes);
+  return tier === null || TIERS.indexOf(tier) <= TIERS.indexOf(minTier);
+};
+
+export const matchesFilters = (relic: Relic, filters: RelicFilters, classes: readonly ClassId[]): boolean =>
   (filters.elements.length === 0 || filters.elements.includes(relic.element)) &&
   (filters.statGroup === "all" || statGroup(relic.mainStat) === filters.statGroup) &&
   (filters.mainStat === "all" || relic.mainStat === filters.mainStat) &&
-  (filters.elementStat === "all" || relic.elementStat === filters.elementStat);
-
-const focusFactor = (relic: Relic, focus: Focus): number => {
-  const group = statGroup(relic.mainStat);
-  switch (focus) {
-    case "balanced":
-      return 1;
-    case "damage":
-      return (group === "offense" ? 1.6 : group === "speed" ? 1.1 : 0.7) * (relic.elementStat === "damage" ? 1.3 : 0.8);
-    case "defense":
-      return (group === "defense" ? 1.6 : group === "speed" ? 1.1 : 0.7) * (relic.elementStat === "resist" ? 1.3 : 0.8);
-    default: {
-      const exhaustive: never = focus;
-      return exhaustive;
-    }
-  }
-};
+  (filters.elementStat === "all" || relic.elementStat === filters.elementStat) &&
+  meetsTier(relic, filters.minTier, classes);
 
 export interface SetProgress {
   set: RelicSet;
@@ -205,13 +206,13 @@ const setFactor = (relic: Relic, owned: ReadonlySet<string>): number => {
 export interface ValueContext {
   owned: ReadonlySet<string>;
   filters: RelicFilters;
-  focus: Focus;
+  classes: readonly ClassId[];
 }
 
 /** Value of obtaining this relic now; 0 if already owned or filtered out. */
 export const relicValue = (relic: Relic, ctx: ValueContext): number => {
-  if (ctx.owned.has(relic.id) || !matchesFilters(relic, ctx.filters)) return 0;
-  return RARITY_INFO[relic.rarity].weight * focusFactor(relic, ctx.focus) * setFactor(relic, ctx.owned);
+  if (ctx.owned.has(relic.id) || !matchesFilters(relic, ctx.filters, ctx.classes)) return 0;
+  return RARITY_INFO[relic.rarity].weight * classFactor(relic, ctx.classes) * setFactor(relic, ctx.owned);
 };
 
 export const relicsOf = (kingdom: Kingdom): Relic[] => RELICS.filter((r) => r.kingdom === kingdom);

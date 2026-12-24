@@ -3,48 +3,51 @@ import {
   ELEMENTS,
   ELEMENT_INFO,
   ELEMENT_STAT_INFO,
-  FOCUS_INFO,
   MAIN_STATS,
+  MIN_TIER_INFO,
   STAT_GROUP_INFO,
   statGroup,
   statLabel,
   type Element,
   type ElementStat,
-  type Focus,
+  type MinTier,
   type RelicFilters,
   type StatGroup,
 } from "@/lib/relics";
 
 interface RelicFiltersProps {
   filters: RelicFilters;
-  focus: Focus;
+  hasClasses: boolean;
   hideOthers: boolean;
   missingOnly: boolean;
+  gameLayout: boolean;
   onFiltersChange: (filters: RelicFilters) => void;
-  onFocusChange: (focus: Focus) => void;
   onHideOthersChange: (value: boolean) => void;
   onMissingOnlyChange: (value: boolean) => void;
+  onGameLayoutChange: (value: boolean) => void;
   onReset: () => void;
 }
 
 const STAT_GROUPS = Object.keys(STAT_GROUP_INFO) as StatGroup[];
 const ELEMENT_STATS = Object.keys(ELEMENT_STAT_INFO) as ElementStat[];
-const FOCUSES = Object.keys(FOCUS_INFO) as Focus[];
+const MIN_TIERS = Object.keys(MIN_TIER_INFO) as MinTier[];
 
 const isStatGroup = (value: string): value is StatGroup => (STAT_GROUPS as string[]).includes(value);
 const isElementStat = (value: string): value is ElementStat => (ELEMENT_STATS as string[]).includes(value);
+const isMinTier = (value: string): value is MinTier => (MIN_TIERS as string[]).includes(value);
 
-const selectClass = "rounded-lg border border-panel-border bg-background px-2 py-1.5 text-sm";
+const selectClass = "rounded-lg border border-panel-border bg-background px-2 py-1.5 text-sm disabled:opacity-40";
 
 export function RelicFiltersBar({
   filters,
-  focus,
+  hasClasses,
   hideOthers,
   missingOnly,
+  gameLayout,
   onFiltersChange,
-  onFocusChange,
   onHideOthersChange,
   onMissingOnlyChange,
+  onGameLayoutChange,
   onReset,
 }: RelicFiltersProps) {
   const visibleStats = MAIN_STATS.filter((s) => filters.statGroup === "all" || statGroup(s) === filters.statGroup);
@@ -72,6 +75,11 @@ export function RelicFiltersBar({
   const handleElementStat = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value;
     onFiltersChange({ ...filters, elementStat: isElementStat(value) ? value : "all" });
+  };
+
+  const handleMinTier = (event: ChangeEvent<HTMLSelectElement>) => {
+    const value = event.target.value;
+    onFiltersChange({ ...filters, minTier: isMinTier(value) ? value : "all" });
   };
 
   return (
@@ -125,23 +133,20 @@ export function RelicFiltersBar({
             </option>
           ))}
         </select>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="w-16 text-sm text-muted">เน้น</span>
-        {FOCUSES.map((f) => (
-          <button
-            key={f}
-            type="button"
-            aria-pressed={focus === f}
-            onClick={() => onFocusChange(f)}
-            className={`rounded-full px-3 py-1 text-sm transition ${
-              focus === f ? "bg-accent font-semibold text-black" : "border border-panel-border text-muted hover:text-foreground"
-            }`}
-          >
-            {FOCUS_INFO[f]}
-          </button>
-        ))}
+        <select
+          aria-label="ความสำคัญตามอาชีพ"
+          value={hasClasses ? filters.minTier : "all"}
+          onChange={handleMinTier}
+          disabled={!hasClasses}
+          title={hasClasses ? undefined : "เลือกอาชีพก่อน"}
+          className={selectClass}
+        >
+          {MIN_TIERS.map((t) => (
+            <option key={t} value={t}>
+              ความสำคัญ: {MIN_TIER_INFO[t]}
+            </option>
+          ))}
+        </select>
       </div>
 
       <div className="flex flex-wrap items-center gap-4 text-sm">
@@ -152,6 +157,10 @@ export function RelicFiltersBar({
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={missingOnly} onChange={(e) => onMissingOnlyChange(e.target.checked)} />
           แสดงเฉพาะที่ยังไม่มี
+        </label>
+        <label className="flex items-center gap-2">
+          <input type="checkbox" checked={gameLayout} onChange={(e) => onGameLayoutChange(e.target.checked)} />
+          เรียง 3 คอลัมน์แบบในเกม
         </label>
         <button type="button" onClick={onReset} className="ml-auto text-muted underline hover:text-foreground">
           ล้างตัวกรอง

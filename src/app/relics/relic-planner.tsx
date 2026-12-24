@@ -2,14 +2,15 @@
 
 import { use, useMemo } from "react";
 import { browser } from "react-dom";
+import { CLASS_IDS, statTier, type ClassId } from "@/lib/classes";
 import {
   DEFAULT_FILTERS,
   ELEMENTS,
   ELEMENT_STAT_INFO,
-  FOCUS_INFO,
   KINGDOMS,
   KINGDOM_INFO,
   MAIN_STATS,
+  MIN_TIER_INFO,
   RARITIES,
   RARITY_INFO,
   RELIC_IDS,
@@ -17,11 +18,13 @@ import {
   matchesFilters,
   relicsOf,
   type Element,
-  type Focus,
   type Kingdom,
+  type MinTier,
   type RelicFilters,
 } from "@/lib/relics";
 import { useStoredState } from "@/lib/use-stored-state";
+import { ClassGuidePanel } from "./class-guide";
+import { PhotoImportTeaser } from "./photo-import-teaser";
 import { RelicCard } from "./relic-card";
 import { RelicFiltersBar } from "./relic-filters";
 import { RelicRecommendations } from "./relic-recommendations";
@@ -30,17 +33,19 @@ import { RelicSets } from "./relic-sets";
 interface RelicPrefs {
   kingdom: Kingdom;
   filters: RelicFilters;
-  focus: Focus;
+  classes: ClassId[];
   hideOthers: boolean;
   missingOnly: boolean;
+  gameLayout: boolean;
 }
 
 const DEFAULT_PREFS: RelicPrefs = {
   kingdom: "forest",
   filters: DEFAULT_FILTERS,
-  focus: "balanced",
+  classes: [],
   hideOthers: true,
   missingOnly: false,
+  gameLayout: true,
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -62,17 +67,23 @@ const parseFilters = (raw: unknown): RelicFilters => {
     statGroup: oneOf(raw.statGroup, ["all", ...(Object.keys(STAT_GROUP_INFO) as (keyof typeof STAT_GROUP_INFO)[])], "all"),
     mainStat: oneOf(raw.mainStat, ["all", ...MAIN_STATS], "all"),
     elementStat: oneOf(raw.elementStat, ["all", ...(Object.keys(ELEMENT_STAT_INFO) as (keyof typeof ELEMENT_STAT_INFO)[])], "all"),
+    minTier: oneOf(raw.minTier, Object.keys(MIN_TIER_INFO) as MinTier[], "all"),
   };
 };
+
+const bool = (value: unknown, fallback: boolean): boolean => (typeof value === "boolean" ? value : fallback);
 
 const parsePrefs = (raw: unknown): RelicPrefs | null => {
   if (!isRecord(raw)) return null;
   return {
     kingdom: oneOf(raw.kingdom, KINGDOMS, DEFAULT_PREFS.kingdom),
     filters: parseFilters(raw.filters),
-    focus: oneOf(raw.focus, Object.keys(FOCUS_INFO) as Focus[], DEFAULT_PREFS.focus),
-    hideOthers: typeof raw.hideOthers === "boolean" ? raw.hideOthers : DEFAULT_PREFS.hideOthers,
-    missingOnly: typeof raw.missingOnly === "boolean" ? raw.missingOnly : DEFAULT_PREFS.missingOnly,
+    classes: Array.isArray(raw.classes)
+      ? CLASS_IDS.filter((id) => (raw.classes as unknown[]).includes(id))
+      : DEFAULT_PREFS.classes,
+    hideOthers: bool(raw.hideOthers, DEFAULT_PREFS.hideOthers),
+    missingOnly: bool(raw.missingOnly, DEFAULT_PREFS.missingOnly),
+    gameLayout: bool(raw.gameLayout, DEFAULT_PREFS.gameLayout),
   };
 };
 
@@ -82,7 +93,10 @@ export function RelicPlanner() {
   const [ownedList, setOwnedList] = useStoredState<string[]>("sxs.relics.owned.v1", [], parseOwned);
   const [prefs, setPrefs] = useStoredState<RelicPrefs>("sxs.relics.prefs.v1", DEFAULT_PREFS, parsePrefs);
   const owned = useMemo(() => new Set(ownedList), [ownedList]);
-  const ctx = useMemo(() => ({ owned, filters: prefs.filters, focus: prefs.focus }), [owned, prefs.filters, prefs.focus]);
+  const ctx = useMemo(
+    () => ({ owned, filters: prefs.filters, classes: prefs.classes }),
+    [owned, prefs.filters, prefs.classes],
+  );
 
   const kingdomRelics = relicsOf(prefs.kingdom);
   const ownedInKingdom = kingdomRelics.filter((r) => owned.has(r.id)).length;
@@ -102,17 +116,22 @@ export function RelicPlanner() {
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
       <div className="flex min-w-0 flex-col gap-4">
+        <ClassGuidePanel classes={prefs.classes} onChange={(classes) => updatePrefs({ classes })} />
+
         <RelicFiltersBar
           filters={prefs.filters}
-          focus={prefs.focus}
+          hasClasses={prefs.classes.length > 0}
           hideOthers={prefs.hideOthers}
           missingOnly={prefs.missingOnly}
+          gameLayout={prefs.gameLayout}
           onFiltersChange={(filters) => updatePrefs({ filters })}
-          onFocusChange={(focus) => updatePrefs({ focus })}
           onHideOthersChange={(hideOthers) => updatePrefs({ hideOthers })}
           onMissingOnlyChange={(missingOnly) => updatePrefs({ missingOnly })}
-          onReset={() => updatePrefs({ filters: DEFAULT_FILTERS, focus: "balanced", missingOnly: false })}
+          onGameLayoutChange={(gameLayout) => updatePrefs({ gameLayout })}
+          onReset={() => updatePrefs({ filters: DEFAULT_FILTERS, missingOnly: false })}
         />
+
+        <PhotoImportTeaser />
 
         <section className="overflow-hidden rounded-2xl border border-[#d9d4e2] bg-[#e9e6ef] text-[#3a3546]">
           <header className="flex flex-wrap items-end justify-between gap-2 px-4 pt-4">
@@ -135,7 +154,8 @@ export function RelicPlanner() {
             const band = kingdomRelics.filter((r) => r.rarity === rarity);
             const visible = band.filter(
               (r) =>
-                (!prefs.hideOthers || matchesFilters(r, prefs.filters)) && (!prefs.missingOnly || !owned.has(r.id)),
+                (!prefs.hideOthers || matchesFilters(r, prefs.filters, prefs.classes)) &&
+                (!prefs.missingOnly || !owned.has(r.id)),
             );
             const bandOwned = band.filter((r) => owned.has(r.id)).length;
             return (
@@ -157,9 +177,20 @@ export function RelicPlanner() {
                 {visible.length === 0 ? (
                   <p className="py-2 text-center text-xs text-[#8d8899]">ไม่มี relic ที่ตรงเงื่อนไขในแถบนี้</p>
                 ) : (
-                  <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6">
+                  <div
+                    className={`grid gap-2 ${
+                      prefs.gameLayout ? "mx-auto max-w-xl grid-cols-3" : "grid-cols-3 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-6"
+                    }`}
+                  >
                     {visible.map((relic) => (
-                      <RelicCard key={relic.id} relic={relic} owned={owned.has(relic.id)} onToggle={handleToggle} />
+                      <RelicCard
+                        key={relic.id}
+                        relic={relic}
+                        owned={owned.has(relic.id)}
+                        tier={statTier(relic.mainStat, prefs.classes)}
+                        large={prefs.gameLayout}
+                        onToggle={handleToggle}
+                      />
                     ))}
                   </div>
                 )}
