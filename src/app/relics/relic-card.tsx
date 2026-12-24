@@ -41,7 +41,7 @@ export function RelicCard({ relic, owned, onToggle }: RelicCardProps) {
         width={72}
         height={72}
         unoptimized
-        className={`relative h-auto w-full max-w-[72px] transition ${owned ? "" : "opacity-45 grayscale"}`}
+        className={`relative h-16 w-auto max-w-full object-contain transition ${owned ? "" : "opacity-45 grayscale"}`}
       />
       <span className={`relative mt-1 line-clamp-2 min-h-8 text-[11px] leading-4 font-medium ${owned ? "text-[#3a3546]" : "text-[#8d8899]"}`}>
         {relic.nameTh}
