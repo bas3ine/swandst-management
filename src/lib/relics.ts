@@ -1,5 +1,6 @@
 import { TIERS, classFactor, statTier, type ClassId } from "@/lib/classes";
 import relicData from "@/data/relics.json";
+import type { Locale } from "@/i18n/config";
 
 export const KINGDOMS = ["forest", "mountain", "water"] as const;
 export type Kingdom = (typeof KINGDOMS)[number];
@@ -52,67 +53,54 @@ export const RELICS: readonly Relic[] = data.relics;
 export const RELIC_SETS: Readonly<Record<string, RelicSet>> = data.sets;
 export const RELIC_IDS: ReadonlySet<string> = new Set(RELICS.map((r) => r.id));
 
-export const KINGDOM_INFO: Record<Kingdom, { th: string; collection: string; en: string }> = {
-  forest: { th: "อาณาจักรป่า", collection: "สมบัติสรรพสิ่ง", en: "Verdantglade" },
-  mountain: { th: "อาณาจักรภูเขา", collection: "คลังลับเทพจักรกล", en: "Cinder Ridge" },
-  water: { th: "อาณาจักรน้ำ", collection: "ตำนานนิศวงโลกีย์", en: "Aqualis" },
+export const relicName = (relic: Relic, locale: Locale): string => (locale === "th" ? relic.nameTh : relic.nameEn);
+
+export const RARITY_INFO: Record<Rarity, { color: string; weight: number }> = {
+  mythic: { color: "#f5b82e", weight: 5 },
+  legendary: { color: "#f08a3c", weight: 3 },
+  epic: { color: "#9b6bdf", weight: 2 },
+  rare: { color: "#4aa3e8", weight: 1 },
 };
 
-export const RARITY_INFO: Record<Rarity, { th: string; color: string; weight: number }> = {
-  mythic: { th: "มิธิก (เหลือง)", color: "#f5b82e", weight: 5 },
-  legendary: { th: "เลเจนด์ (ส้ม)", color: "#f08a3c", weight: 3 },
-  epic: { th: "อีพิก (ม่วง)", color: "#9b6bdf", weight: 2 },
-  rare: { th: "แรร์ (ฟ้า)", color: "#4aa3e8", weight: 1 },
+export const ELEMENT_INFO: Record<Element, { color: string }> = {
+  light: { color: "#e8c547" },
+  dark: { color: "#8b5cf6" },
+  wind: { color: "#34c38f" },
+  water: { color: "#3b9ae1" },
+  fire: { color: "#ef5b4c" },
 };
 
-export const ELEMENT_INFO: Record<Element, { th: string; color: string }> = {
-  light: { th: "แสง", color: "#e8c547" },
-  dark: { th: "มืด", color: "#8b5cf6" },
-  wind: { th: "ลม", color: "#34c38f" },
-  water: { th: "น้ำ", color: "#3b9ae1" },
-  fire: { th: "ไฟ", color: "#ef5b4c" },
+export const ELEMENT_STATS = ["damage", "resist"] as const satisfies readonly ElementStat[];
+export const STAT_GROUPS = ["offense", "defense", "speed"] as const satisfies readonly StatGroup[];
+
+const STAT_GROUP_OF: Record<string, StatGroup> = {
+  Attack: "offense",
+  BaseAttackPercent: "offense",
+  DmgAddPercent: "offense",
+  CritRatePercent: "offense",
+  CritPowerPercent: "offense",
+  BlockAvoidPercent: "offense",
+  KongFuMaster: "offense",
+  ElementMaster: "offense",
+  EffectRate: "offense",
+  Defence: "defense",
+  BaseDefencePercent: "defense",
+  MaxHp: "defense",
+  BaseMaxHpPercent: "defense",
+  DmgReducePercent: "defense",
+  BlockPercent: "defense",
+  CritAvoidPercent: "defense",
+  KongFuResistance: "defense",
+  ElementResistance: "defense",
+  EffectDodge: "defense",
+  CureAddPercent: "defense",
+  Speed: "speed",
+  BaseSpeedPercent: "speed",
 };
 
-export const ELEMENT_STAT_INFO: Record<ElementStat, string> = {
-  damage: "เพิ่มดาเมจธาตุ",
-  resist: "ต้านทานธาตุ",
-};
+export const statGroup = (stat: string): StatGroup => STAT_GROUP_OF[stat] ?? "defense";
 
-export const STAT_GROUP_INFO: Record<StatGroup, string> = {
-  offense: "สายโจมตี",
-  defense: "สายป้องกัน",
-  speed: "ความเร็ว",
-};
-
-const STAT_INFO: Record<string, { th: string; group: StatGroup }> = {
-  Attack: { th: "โจมตี", group: "offense" },
-  BaseAttackPercent: { th: "โจมตี %", group: "offense" },
-  DmgAddPercent: { th: "เพิ่มดาเมจ %", group: "offense" },
-  CritRatePercent: { th: "อัตราคริ %", group: "offense" },
-  CritPowerPercent: { th: "ดาเมจคริ %", group: "offense" },
-  BlockAvoidPercent: { th: "แม่นยำ % (เจาะบล็อก)", group: "offense" },
-  KongFuMaster: { th: "ชำนาญกายภาพ", group: "offense" },
-  ElementMaster: { th: "ชำนาญธาตุ", group: "offense" },
-  EffectRate: { th: "ติดสถานะ", group: "offense" },
-  Defence: { th: "ป้องกัน", group: "defense" },
-  BaseDefencePercent: { th: "ป้องกัน %", group: "defense" },
-  MaxHp: { th: "HP", group: "defense" },
-  BaseMaxHpPercent: { th: "HP %", group: "defense" },
-  DmgReducePercent: { th: "ลดดาเมจ %", group: "defense" },
-  BlockPercent: { th: "บล็อก %", group: "defense" },
-  CritAvoidPercent: { th: "ต้านคริ %", group: "defense" },
-  KongFuResistance: { th: "ต้านกายภาพ", group: "defense" },
-  ElementResistance: { th: "ต้านธาตุ", group: "defense" },
-  EffectDodge: { th: "ต้านสถานะ", group: "defense" },
-  CureAddPercent: { th: "เพิ่มการรักษา %", group: "defense" },
-  Speed: { th: "ความเร็ว", group: "speed" },
-  BaseSpeedPercent: { th: "ความเร็ว %", group: "speed" },
-};
-
-export const statLabel = (stat: string): string => STAT_INFO[stat]?.th ?? stat;
-export const statGroup = (stat: string): StatGroup => STAT_INFO[stat]?.group ?? "defense";
-
-export const MAIN_STATS: readonly string[] = Object.keys(STAT_INFO).filter((stat) =>
+export const MAIN_STATS: readonly string[] = Object.keys(STAT_GROUP_OF).filter((stat) =>
   RELICS.some((r) => r.mainStat === stat),
 );
 
@@ -128,31 +116,23 @@ export type BannerId = "rare" | "epic" | "legendary" | "mythic";
 
 export interface Banner {
   id: BannerId;
-  th: string;
   color: string;
   rates: Partial<Record<Rarity, number>>;
-  pity: string;
 }
 
 /** Full-relic rates per pull; the rest of each pull is shards. */
 export const BANNERS: readonly Banner[] = [
-  { id: "rare", th: "การ์ดฟ้า", color: RARITY_INFO.rare.color, rates: { rare: 0.05, epic: 0.009, legendary: 0.001 }, pity: "การันตีแรร์ขึ้นไปทุก 10" },
-  { id: "epic", th: "การ์ดม่วง", color: RARITY_INFO.epic.color, rates: { epic: 0.05, legendary: 0.009, mythic: 0.001 }, pity: "การันตีอีพิกขึ้นไปทุก 10" },
-  { id: "legendary", th: "การ์ดส้ม", color: RARITY_INFO.legendary.color, rates: { legendary: 0.12, mythic: 0.01 }, pity: "การันตีมิธิกที่ 250" },
-  { id: "mythic", th: "การ์ดเหลือง", color: RARITY_INFO.mythic.color, rates: { mythic: 0.15 }, pity: "การันตีมิธิกทุก 10" },
+  { id: "rare", color: RARITY_INFO.rare.color, rates: { rare: 0.05, epic: 0.009, legendary: 0.001 } },
+  { id: "epic", color: RARITY_INFO.epic.color, rates: { epic: 0.05, legendary: 0.009, mythic: 0.001 } },
+  { id: "legendary", color: RARITY_INFO.legendary.color, rates: { legendary: 0.12, mythic: 0.01 } },
+  { id: "mythic", color: RARITY_INFO.mythic.color, rates: { mythic: 0.15 } },
 ];
 
 export const ELEMENTAL_RATES: Partial<Record<Rarity, number>> = { epic: 0.85, legendary: 0.12, mythic: 0.03 };
 
 /** Minimum class-priority tier a relic's main stat must reach; "all" disables the check. */
-export type MinTier = "all" | "S" | "A" | "B";
-
-export const MIN_TIER_INFO: Record<MinTier, string> = {
-  all: "ทุกระดับ",
-  S: "เฉพาะสำคัญมาก",
-  A: "สำคัญขึ้นไป",
-  B: "พอใช้ขึ้นไป",
-};
+export const MIN_TIERS = ["all", "S", "A", "B"] as const;
+export type MinTier = (typeof MIN_TIERS)[number];
 
 export interface RelicFilters {
   elements: Element[];

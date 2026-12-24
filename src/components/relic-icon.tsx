@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
+import { useI18n } from "@/i18n/locale-context";
 import { asset } from "@/lib/asset";
-import type { Relic } from "@/lib/relics";
+import { relicName, type Relic } from "@/lib/relics";
 
 interface RelicIconProps {
   relic: Relic;
@@ -9,11 +12,13 @@ interface RelicIconProps {
 }
 
 export function RelicIcon({ relic, size = 40, owned = true }: RelicIconProps) {
+  const { locale } = useI18n();
+  const name = relicName(relic, locale);
   return (
     <Image
       src={asset(`/relics/${relic.id}.webp`)}
-      alt={relic.nameTh}
-      title={relic.nameTh}
+      alt={name}
+      title={name}
       width={size}
       height={size}
       unoptimized

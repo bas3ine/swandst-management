@@ -1,8 +1,9 @@
+import type { Element } from "@/lib/relics";
+
 export const SEASON_IDS = ["s1", "s2", "s3"] as const;
 export type SeasonId = (typeof SEASON_IDS)[number];
 
 export interface SeasonConfig {
-  label: string;
   base: number;
   baseRelic: number;
   divisor: number;
@@ -13,7 +14,6 @@ export interface SeasonConfig {
 
 export const SEASONS: Record<SeasonId, SeasonConfig> = {
   s1: {
-    label: "ซีซั่น 1",
     base: 100,
     baseRelic: 10,
     divisor: 100,
@@ -22,7 +22,6 @@ export const SEASONS: Record<SeasonId, SeasonConfig> = {
     milestones: [10, 20, 30, 40, 56, 72, 88, 104, 128, 152, 176, 200, 230, 260, 290, 320],
   },
   s2: {
-    label: "ซีซั่น 2",
     base: 130,
     baseRelic: 13,
     divisor: 27,
@@ -31,7 +30,6 @@ export const SEASONS: Record<SeasonId, SeasonConfig> = {
     milestones: [],
   },
   s3: {
-    label: "ซีซั่น 3",
     base: 160,
     baseRelic: 16,
     divisor: 13,
@@ -47,69 +45,54 @@ export type TrackId = (typeof TRACK_IDS)[number];
 export type ResourceId = "rawOre" | "essence" | "treat" | "blueSand" | "gold";
 
 export interface ResourceInfo {
-  th: string;
   icon: string;
 }
 
 export const RESOURCES: Record<ResourceId, ResourceInfo> = {
-  rawOre: { th: "แร่ดิบ", icon: "/resources/raw-ore.png" },
-  essence: { th: "แก่นวิญญาณ", icon: "/resources/essence.png" },
-  treat: { th: "ขนมสัตว์เลี้ยง", icon: "/resources/treat.svg" },
-  blueSand: { th: "ทรายเวลาฟ้า", icon: "/resources/blue-sand.svg" },
-  gold: { th: "ทอง", icon: "/resources/gold.png" },
+  rawOre: { icon: "/resources/raw-ore.png" },
+  essence: { icon: "/resources/essence.png" },
+  treat: { icon: "/resources/treat.svg" },
+  blueSand: { icon: "/resources/blue-sand.svg" },
+  gold: { icon: "/resources/gold.png" },
 };
 
 export interface RefillItem {
-  th: string;
   icon: string;
   amount: number;
 }
 
 export interface TrackInfo {
-  th: string;
   slots: number;
-  slotLabels: readonly string[];
   resource: ResourceId;
   refill: RefillItem;
   /** True when the cost formula below the season base is extrapolated, not measured. */
   estimatedBelow?: number;
 }
 
-const SKILL_LABELS = Array.from({ length: 8 }, (_, i) => `สกิล ${i + 1}`);
-const PET_LABELS = Array.from({ length: 4 }, (_, i) => `สัตว์เลี้ยง ${i + 1}`);
-
-export const RELIC_SLOT_ELEMENTS = ["แสง", "มืด", "ลม", "น้ำ", "ไฟ"] as const;
+export const RELIC_SLOT_ELEMENTS = ["light", "dark", "wind", "water", "fire"] as const satisfies readonly Element[];
 export const RELIC_SLOTS_PER_ELEMENT = 4;
 
 export const TRACKS: Record<TrackId, TrackInfo> = {
   gear: {
-    th: "เครื่องสวมใส่",
     slots: 5,
-    slotLabels: ["อาวุธ", "หน้ากาก", "เสื้อ", "รองเท้า", "ช่องที่ 5"],
     resource: "rawOre",
-    refill: { th: "ค้อนเหล็ก", icon: "/resources/hammer.svg", amount: 610 },
+    refill: { icon: "/resources/hammer.svg", amount: 610 },
   },
   skill: {
-    th: "สกิล",
     slots: 8,
-    slotLabels: SKILL_LABELS,
     resource: "essence",
-    refill: { th: "สนับมือ", icon: "/resources/knuckles.svg", amount: 1000 },
+    refill: { icon: "/resources/knuckles.svg", amount: 1000 },
   },
   fantomon: {
-    th: "สัตว์เลี้ยง (Fantomon)",
     slots: 4,
-    slotLabels: PET_LABELS,
     resource: "treat",
-    refill: { th: "ขนม 10 ชิ้น", icon: "/resources/treat.svg", amount: 10 },
+    refill: { icon: "/resources/treat.svg", amount: 10 },
     estimatedBelow: 100,
   },
   relic: {
-    th: "ช่อง Relic",
     slots: RELIC_SLOT_ELEMENTS.length,
-    slotLabels: RELIC_SLOT_ELEMENTS.map((el) => `ธาตุ${el} (4 ช่อง)`),
     resource: "blueSand",
-    refill: { th: "พลั่ว", icon: "/resources/shovel.svg", amount: 568 },
+    refill: { icon: "/resources/shovel.svg", amount: 568 },
   },
 };
 
@@ -269,7 +252,7 @@ export const costToTarget = (track: TrackId, start: readonly number[], target: n
   }, 0);
 
 export const formatNumber = (value: number): string =>
-  Number.isFinite(value) ? Math.round(value).toLocaleString("th-TH") : "∞";
+  Number.isFinite(value) ? Math.round(value).toLocaleString("en-US") : "∞";
 
 export const formatShort = (value: number): string => {
   if (!Number.isFinite(value)) return "∞";

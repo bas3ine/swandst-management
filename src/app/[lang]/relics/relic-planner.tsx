@@ -3,23 +3,22 @@
 import { use, useMemo } from "react";
 import { browser } from "react-dom";
 import { CLASS_IDS, statTier, type ClassId } from "@/lib/classes";
+import { useI18n } from "@/i18n/locale-context";
 import {
   DEFAULT_FILTERS,
   ELEMENTS,
-  ELEMENT_STAT_INFO,
+  ELEMENT_STATS,
   KINGDOMS,
-  KINGDOM_INFO,
   MAIN_STATS,
-  MIN_TIER_INFO,
+  MIN_TIERS,
   RARITIES,
   RARITY_INFO,
   RELIC_IDS,
-  STAT_GROUP_INFO,
+  STAT_GROUPS,
   matchesFilters,
   relicsOf,
   type Element,
   type Kingdom,
-  type MinTier,
   type RelicFilters,
 } from "@/lib/relics";
 import { useStoredState } from "@/lib/use-stored-state";
@@ -64,10 +63,10 @@ const parseFilters = (raw: unknown): RelicFilters => {
     : [];
   return {
     elements,
-    statGroup: oneOf(raw.statGroup, ["all", ...(Object.keys(STAT_GROUP_INFO) as (keyof typeof STAT_GROUP_INFO)[])], "all"),
+    statGroup: oneOf(raw.statGroup, ["all", ...STAT_GROUPS], "all"),
     mainStat: oneOf(raw.mainStat, ["all", ...MAIN_STATS], "all"),
-    elementStat: oneOf(raw.elementStat, ["all", ...(Object.keys(ELEMENT_STAT_INFO) as (keyof typeof ELEMENT_STAT_INFO)[])], "all"),
-    minTier: oneOf(raw.minTier, Object.keys(MIN_TIER_INFO) as MinTier[], "all"),
+    elementStat: oneOf(raw.elementStat, ["all", ...ELEMENT_STATS], "all"),
+    minTier: oneOf(raw.minTier, MIN_TIERS, "all"),
   };
 };
 
@@ -89,6 +88,8 @@ const parsePrefs = (raw: unknown): RelicPrefs | null => {
 
 export function RelicPlanner() {
   use(browser("Owned relics are stored in localStorage."));
+  const { t } = useI18n();
+  const gallery = t.relics.gallery;
 
   const [ownedList, setOwnedList] = useStoredState<string[]>("sxs.relics.owned.v1", [], parseOwned);
   const [prefs, setPrefs] = useStoredState<RelicPrefs>("sxs.relics.prefs.v1", DEFAULT_PREFS, parsePrefs);
@@ -137,16 +138,16 @@ export function RelicPlanner() {
           <header className="flex flex-wrap items-end justify-between gap-2 px-4 pt-4">
             <div>
               <h2 className="text-lg font-bold">
-                สมุดภาพอาร์ติแฟกต์ ({ownedInKingdom}/{kingdomRelics.length})
+                {gallery.title} ({ownedInKingdom}/{kingdomRelics.length})
               </h2>
-              <p className="text-xs text-[#6d6879]">กดการ์ดเพื่อสลับ มี (สว่าง) / ยังไม่มี (เทา) — บันทึกอัตโนมัติในเบราว์เซอร์</p>
+              <p className="text-xs text-[#6d6879]">{gallery.hint}</p>
             </div>
             <button
               type="button"
               onClick={() => handleSetMany(kingdomRelics.map((r) => r.id), false)}
               className="text-xs text-[#6d6879] underline hover:text-[#3a3546]"
             >
-              ล้างทั้งอาณาจักร
+              {gallery.clearKingdom}
             </button>
           </header>
 
@@ -163,19 +164,19 @@ export function RelicPlanner() {
                 <div className="mb-2 flex items-center gap-2">
                   <span className="h-px flex-1" style={{ background: RARITY_INFO[rarity].color }} />
                   <span className="text-sm font-semibold" style={{ color: RARITY_INFO[rarity].color }}>
-                    {RARITY_INFO[rarity].th} {bandOwned}/{band.length}
+                    {t.rarities[rarity]} {bandOwned}/{band.length}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleSetMany(band.map((r) => r.id), bandOwned < band.length)}
                     className="rounded-full border border-[#cfc9da] px-2 text-[11px] text-[#6d6879] hover:bg-white"
                   >
-                    {bandOwned < band.length ? "มีทั้งแถบ" : "ล้างแถบ"}
+                    {bandOwned < band.length ? gallery.markBand : gallery.clearBand}
                   </button>
                   <span className="h-px flex-1" style={{ background: RARITY_INFO[rarity].color }} />
                 </div>
                 {visible.length === 0 ? (
-                  <p className="py-2 text-center text-xs text-[#8d8899]">ไม่มี relic ที่ตรงเงื่อนไขในแถบนี้</p>
+                  <p className="py-2 text-center text-xs text-[#8d8899]">{gallery.emptyBand}</p>
                 ) : (
                   <div
                     className={`grid gap-2 ${
@@ -198,7 +199,7 @@ export function RelicPlanner() {
             );
           })}
 
-          <nav className="sticky bottom-0 flex gap-2 overflow-x-auto bg-[#2b2833]/95 p-2" aria-label="เลือกอาณาจักร">
+          <nav className="sticky bottom-0 flex gap-2 overflow-x-auto bg-[#2b2833]/95 p-2" aria-label={gallery.kingdomNav}>
             {KINGDOMS.map((kingdom) => {
               const active = kingdom === prefs.kingdom;
               return (
@@ -211,8 +212,10 @@ export function RelicPlanner() {
                     active ? "bg-[#d9e36a] text-[#2b2833]" : "text-white/80 hover:bg-white/10"
                   }`}
                 >
-                  <span className="text-sm font-semibold">{KINGDOM_INFO[kingdom].th}</span>
-                  <span className="text-[10px] opacity-75">{KINGDOM_INFO[kingdom].collection}</span>
+                  <span className="text-sm font-semibold">{t.kingdoms[kingdom].name}</span>
+                  {t.kingdoms[kingdom].collection && (
+                    <span className="text-[10px] opacity-75">{t.kingdoms[kingdom].collection}</span>
+                  )}
                 </button>
               );
             })}

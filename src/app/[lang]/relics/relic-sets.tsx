@@ -1,23 +1,19 @@
+"use client";
+
 import { RelicIcon } from "@/components/relic-icon";
-import {
-  ELEMENT_INFO,
-  RELICS,
-  RELIC_SETS,
-  setProgress,
-  statLabel,
-  type Kingdom,
-  type Relic,
-} from "@/lib/relics";
+import { useI18n } from "@/i18n/locale-context";
+import { ELEMENT_INFO, RELICS, RELIC_SETS, setProgress, type Kingdom, type Relic } from "@/lib/relics";
 
 interface RelicSetsProps {
   kingdom: Kingdom;
   owned: ReadonlySet<string>;
 }
 
-const BONUS_TIERS = ["ครบเซ็ต", "ครบ 3 ดาว", "ตื่นครบ"] as const;
 const relicById = new Map<string, Relic>(RELICS.map((r) => [r.id, r]));
 
 export function RelicSets({ kingdom, owned }: RelicSetsProps) {
+  const { t } = useI18n();
+  const copy = t.relics.sets;
   const sets = Object.values(RELIC_SETS)
     .filter((set) => set.members.some((id) => relicById.get(id)?.kingdom === kingdom))
     .map((set) => setProgress(set, owned))
@@ -25,8 +21,8 @@ export function RelicSets({ kingdom, owned }: RelicSetsProps) {
 
   return (
     <section className="rounded-2xl border border-panel-border bg-panel p-4">
-      <h2 className="font-semibold">เซ็ต (4 ชิ้นธาตุเดียวกัน)</h2>
-      <p className="mb-3 text-xs text-muted">ขาดอีก 1 ชิ้นจะครบเซ็ต = relic ชิ้นนั้นได้คะแนนคุ้มเพิ่ม ×1.5 ในการจัดอันดับ</p>
+      <h2 className="font-semibold">{copy.title}</h2>
+      <p className="mb-3 text-xs text-muted">{copy.hint}</p>
       <ul className="grid gap-2 sm:grid-cols-2">
         {sets.map(({ set, owned: count, tracked, complete }) => {
           const members = set.members.flatMap((id) => relicById.get(id) ?? []);
@@ -51,11 +47,11 @@ export function RelicSets({ kingdom, owned }: RelicSetsProps) {
                 ))}
               </div>
               {set.externalNames.length > 0 && (
-                <p className="mt-1 text-[10px] text-muted">+ อีก {set.externalNames.length} ชิ้นจาก Loong Haven (ไม่ได้นับ)</p>
+                <p className="mt-1 text-[10px] text-muted">{copy.external(set.externalNames.length)}</p>
               )}
               <p className="mt-1 text-[11px] text-muted">
                 {set.bonuses
-                  .map((b, i) => `${BONUS_TIERS[i] ?? `ขั้น ${i + 1}`}: ${statLabel(b.stat)} ${b.value === null ? "?" : `+${b.value}%`}`)
+                  .map((b, i) => `${copy.bonusTiers[i] ?? copy.tier(i + 1)}: ${t.stats[b.stat] ?? b.stat} ${b.value === null ? "?" : `+${b.value}%`}`)
                   .join(" · ")}
               </p>
             </li>

@@ -1,4 +1,10 @@
+"use client";
+
+import { useI18n } from "@/i18n/locale-context";
+
 export function PhotoImportTeaser() {
+  const { t } = useI18n();
+  const copy = t.relics.teaser;
   return (
     <section
       className="flex flex-wrap items-center gap-4 rounded-2xl border-2 border-dashed border-panel-border bg-panel/60 p-4"
@@ -8,19 +14,17 @@ export function PhotoImportTeaser() {
       </div>
       <div className="min-w-0 flex-1">
         <h2 className="flex flex-wrap items-center gap-2 font-semibold">
-          อัปเดตจากรูปถ่าย
+          {copy.title}
           <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-black">COMING SOON</span>
         </h2>
-        <p className="text-xs text-muted">
-          อัปโหลดภาพหน้าสมุดภาพอาร์ติแฟกต์ แล้วระบบจะติ๊ก relic ที่มีให้อัตโนมัติ ไม่ต้องกดทีละใบ
-        </p>
+        <p className="text-xs text-muted">{copy.body}</p>
       </div>
       <button
         type="button"
         disabled
         className="cursor-not-allowed rounded-full border border-panel-border px-4 py-1.5 text-sm text-muted opacity-60"
       >
-        เลือกรูป…
+        {copy.button}
       </button>
     </section>
   );

@@ -1,13 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { useI18n } from "@/i18n/locale-context";
 import { asset } from "@/lib/asset";
 import { TIER_INFO, type Tier } from "@/lib/classes";
-import {
-  ELEMENT_INFO,
-  ELEMENT_STAT_INFO,
-  RARITY_INFO,
-  statLabel,
-  type Relic,
-} from "@/lib/relics";
+import { ELEMENT_INFO, RARITY_INFO, relicName, type Relic } from "@/lib/relics";
 import { toRoman } from "@/lib/roman";
 
 interface RelicCardProps {
@@ -19,7 +16,11 @@ interface RelicCardProps {
 }
 
 export function RelicCard({ relic, owned, tier, large, onToggle }: RelicCardProps) {
+  const { locale, t } = useI18n();
   const rarity = RARITY_INFO[relic.rarity];
+  const name = relicName(relic, locale);
+  const altName = relicName(relic, locale === "th" ? "en" : "th");
+  const stat = t.stats[relic.mainStat] ?? relic.mainStat;
   const element = ELEMENT_INFO[relic.element];
   const tierColor = tier === null ? null : TIER_INFO[tier].color;
   const handleClick = () => onToggle(relic.id);
@@ -29,8 +30,8 @@ export function RelicCard({ relic, owned, tier, large, onToggle }: RelicCardProp
       type="button"
       onClick={handleClick}
       aria-pressed={owned}
-      title={`${relic.nameTh} (${relic.nameEn})\n${statLabel(relic.mainStat)} · ${ELEMENT_STAT_INFO[relic.elementStat]}${element.th}${
-        tier === null ? "" : `\nความสำคัญ: ${tier} ${TIER_INFO[tier].th}`
+      title={`${name} (${altName})\n${stat} · ${t.elementStats[relic.elementStat]} (${t.elements[relic.element]})${
+        tier === null ? "" : `\n${t.relics.card.priority}: ${tier} ${t.tiers[tier]}`
       }`}
       className="group relative flex flex-col items-center rounded-xl border-2 bg-[#f4f2f7] px-1.5 pb-2 pt-3 text-center shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-accent"
       style={{ borderColor: tierColor ?? (owned ? "#d9d4e2" : "#d9d4e299") }}
@@ -57,14 +58,14 @@ export function RelicCard({ relic, owned, tier, large, onToggle }: RelicCardProp
           owned ? "text-[#3a3546]" : "text-[#8d8899]"
         }`}
       >
-        {relic.nameTh}
+        {name}
       </span>
-      <span className="relative mt-0.5 text-[10px] text-[#6d6879]">{statLabel(relic.mainStat)}</span>
+      <span className="relative mt-0.5 text-[10px] text-[#6d6879]">{stat}</span>
       <span className="relative mt-0.5 flex items-center gap-1 text-[10px] text-[#6d6879]">
         <span className="inline-block size-2 rounded-full" style={{ background: element.color }} aria-hidden />
-        {element.th}
+        {t.elements[relic.element]}
         <span className="text-[#b5b0c0]">·</span>
-        {relic.area === null ? "การ์ด" : `โซน ${toRoman(relic.area)}`}
+        {relic.area === null ? t.relics.card.cardOnly : t.relics.card.zone(toRoman(relic.area))}
       </span>
       {tier !== null && tierColor !== null && (
         <span
@@ -75,7 +76,7 @@ export function RelicCard({ relic, owned, tier, large, onToggle }: RelicCardProp
         </span>
       )}
       {owned && (
-        <span className="absolute right-1.5 top-1.5 rounded-full bg-[#6cc070] px-1.5 text-[10px] font-bold text-white">มี</span>
+        <span className="absolute right-1.5 top-1.5 rounded-full bg-[#6cc070] px-1.5 text-[10px] font-bold text-white">{t.relics.card.owned}</span>
       )}
     </button>
   );

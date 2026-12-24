@@ -1,9 +1,11 @@
+"use client";
+
 import { RelicIcon } from "@/components/relic-icon";
+import { useI18n } from "@/i18n/locale-context";
 import {
   BANNERS,
   ELEMENT_INFO,
   KINGDOMS,
-  KINGDOM_INFO,
   formatPercent,
   planAreas,
   planBanner,
@@ -22,18 +24,18 @@ interface RelicRecommendationsProps {
 
 const atLeastOne = (chance: number, tries: number): number => 1 - (1 - chance) ** tries;
 
-const kingdomShort = (kingdom: Kingdom): string => KINGDOM_INFO[kingdom].th.replace("อาณาจักร", "");
-
 const isOwnedIn = (plan: AreaPlan, id: string): boolean => !plan.missing.some((r) => r.id === id);
 
 function AreaRow({ plan, rank, showKingdom }: { plan: AreaPlan; rank: number; showKingdom: boolean }) {
+  const { t } = useI18n();
+  const copy = t.relics.recs;
   const done = plan.missing.length === 0;
   return (
     <li className={`flex items-center gap-3 rounded-xl px-3 py-2 ${done ? "opacity-50" : "bg-background/60"}`}>
       <span className="w-6 text-center text-sm font-bold text-muted">{done ? "✓" : rank}</span>
       <div className="w-24 shrink-0 text-sm">
-        <div className="font-semibold">โซน {toRoman(plan.area)}</div>
-        {showKingdom && <div className="text-xs text-muted">{kingdomShort(plan.kingdom)}</div>}
+        <div className="font-semibold">{t.relics.card.zone(toRoman(plan.area))}</div>
+        {showKingdom && <div className="text-xs text-muted">{t.kingdoms[plan.kingdom].short}</div>}
       </div>
       <div className="flex gap-1">
         {plan.relics.map((relic) => (
@@ -42,15 +44,13 @@ function AreaRow({ plan, rank, showKingdom }: { plan: AreaPlan; rank: number; sh
       </div>
       <div className="ml-auto text-right text-xs">
         {done ? (
-          <span className="text-muted">ครบแล้ว</span>
+          <span className="text-muted">{copy.done}</span>
         ) : plan.wantedMissing.length === 0 ? (
-          <span className="text-muted">ขาด {plan.missing.length} (ไม่ตรงตัวกรอง)</span>
+          <span className="text-muted">{copy.missingFiltered(plan.missing.length)}</span>
         ) : (
           <>
-            <div className="font-semibold text-accent">{formatPercent(atLeastOne(plan.newChancePerFruit, 100), 1)} / 100 ผล</div>
-            <div className="text-muted">
-              ขาด {plan.missing.length} · ค่าคุ้ม {(plan.valuePerFruit * 1000).toFixed(1)}
-            </div>
+            <div className="font-semibold text-accent">{formatPercent(atLeastOne(plan.newChancePerFruit, 100), 1)} {copy.per100}</div>
+            <div className="text-muted">{copy.missingValue(plan.missing.length, (plan.valuePerFruit * 1000).toFixed(1))}</div>
           </>
         )}
       </div>
@@ -59,25 +59,28 @@ function AreaRow({ plan, rank, showKingdom }: { plan: AreaPlan; rank: number; sh
 }
 
 function PullRow({ plan, best }: { plan: PullPlan; best: boolean }) {
+  const { t } = useI18n();
   return (
     <li className={`flex items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-sm ${best ? "bg-accent/15" : ""}`}>
       <span className="flex items-center gap-2">
         {plan.element && (
           <span className="size-2.5 rounded-full" style={{ background: ELEMENT_INFO[plan.element].color }} aria-hidden />
         )}
-        {kingdomShort(plan.kingdom)}
-        {plan.element && ` · ${ELEMENT_INFO[plan.element].th}`}
-        {best && <span className="rounded bg-accent px-1.5 text-[10px] font-bold text-black">แนะนำ</span>}
+        {t.kingdoms[plan.kingdom].short}
+        {plan.element && ` · ${t.elements[plan.element]}`}
+        {best && <span className="rounded bg-accent px-1.5 text-[10px] font-bold text-black">{t.relics.recs.recommended}</span>}
       </span>
       <span className="text-right text-xs">
         <span className="font-semibold">{formatPercent(atLeastOne(plan.newChancePerPull, 10), 1)}</span>
-        <span className="text-muted"> ได้ของใหม่ / 10 ครั้ง</span>
+        <span className="text-muted"> {t.relics.recs.newPer10}</span>
       </span>
     </li>
   );
 }
 
 export function RelicRecommendations({ ctx, kingdom }: RelicRecommendationsProps) {
+  const { t } = useI18n();
+  const copy = t.relics.recs;
   const kingdomAreas = planAreas(kingdom, ctx);
   const allAreas = KINGDOMS.flatMap((k) => planAreas(k, ctx))
     .filter((plan) => plan.valuePerFruit > 0)
@@ -89,13 +92,10 @@ export function RelicRecommendations({ ctx, kingdom }: RelicRecommendationsProps
   return (
     <div className="flex flex-col gap-4">
       <section className="rounded-2xl border border-panel-border bg-panel p-4">
-        <h2 className="font-semibold">🍎 ผลไม้โชคชะตา: โซนที่คุ้มสุด (ทุกอาณาจักร)</h2>
-        <p className="mb-3 text-xs text-muted">
-          โอกาสได้ relic ใหม่ที่ตรงตัวกรองอย่างน้อย 1 ชิ้นจากผลไม้ 100 ผล ต้องเปิดรูปปั้นเทพีของโซนนั้นแล้ว (เรต: แรร์ 1.6%, อีพิก
-          0.5%, เลเจนด์ 0.15%, มิธิกสุ่มทั้งอาณาจักร 0.03% ต่อผล)
-        </p>
+        <h2 className="font-semibold">{copy.fruitTitle}</h2>
+        <p className="mb-3 text-xs text-muted">{copy.fruitHint}</p>
         {allAreas.length === 0 ? (
-          <p className="text-sm text-muted">ไม่มีโซนไหนเหลือ relic ที่ตรงตัวกรองแล้ว 🎉</p>
+          <p className="text-sm text-muted">{copy.noneLeft}</p>
         ) : (
           <ol className="flex flex-col gap-1.5">
             {allAreas.map((plan, i) => (
@@ -106,10 +106,8 @@ export function RelicRecommendations({ ctx, kingdom }: RelicRecommendationsProps
       </section>
 
       <section className="rounded-2xl border border-panel-border bg-panel p-4">
-        <h2 className="font-semibold">🃏 เปิดการ์ดที่ไหนคุ้มสุด</h2>
-        <p className="mb-3 text-xs text-muted">
-          การ์ดแต่ละสีใช้แทนกันไม่ได้ เลยจัดอันดับอาณาจักรแยกตามสี (นับเฉพาะ relic ชิ้นเต็ม ส่วนที่เหลือเป็นเศษ)
-        </p>
+        <h2 className="font-semibold">{copy.cardsTitle}</h2>
+        <p className="mb-3 text-xs text-muted">{copy.cardsHint}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           {BANNERS.map((banner) => {
             const plans = planBanner(banner, ctx);
@@ -117,9 +115,9 @@ export function RelicRecommendations({ ctx, kingdom }: RelicRecommendationsProps
               <div key={banner.id} className="rounded-xl border border-panel-border p-2">
                 <div className="mb-1 flex items-center justify-between px-1">
                   <span className="font-semibold" style={{ color: banner.color }}>
-                    {banner.th}
+                    {t.banners[banner.id].name}
                   </span>
-                  <span className="text-[10px] text-muted">{banner.pity}</span>
+                  <span className="text-[10px] text-muted">{t.banners[banner.id].pity}</span>
                 </div>
                 <ul>
                   {plans.map((plan, i) => (
@@ -131,7 +129,7 @@ export function RelicRecommendations({ ctx, kingdom }: RelicRecommendationsProps
           })}
         </div>
         <div className="mt-3 rounded-xl border border-panel-border p-2">
-          <div className="mb-1 px-1 font-semibold">การ์ดธาตุ (อีพิก 85% · เลเจนด์ 12% · มิธิก 3%) — 5 อันดับแรก</div>
+          <div className="mb-1 px-1 font-semibold">{copy.elementalTitle}</div>
           <ul>
             {elemental.map((plan, i) => (
               <PullRow key={`${plan.kingdom}-${plan.element}`} plan={plan} best={i === 0 && plan.valuePerPull > 0} />
@@ -141,7 +139,7 @@ export function RelicRecommendations({ ctx, kingdom }: RelicRecommendationsProps
       </section>
 
       <section className="rounded-2xl border border-panel-border bg-panel p-4">
-        <h2 className="mb-2 font-semibold">ทุกโซนของ{KINGDOM_INFO[kingdom].th}</h2>
+        <h2 className="mb-2 font-semibold">{copy.allZones(t.kingdoms[kingdom].name)}</h2>
         <ol className="flex flex-col gap-1.5">
           {kingdomAreas.map((plan) => (
             <AreaRow key={plan.area} plan={plan} rank={openAreas.indexOf(plan) + 1} showKingdom={false} />

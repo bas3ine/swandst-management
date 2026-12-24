@@ -1,13 +1,15 @@
+"use client";
+
 import type { ChangeEvent } from "react";
+import { useI18n } from "@/i18n/locale-context";
 import {
   ELEMENTS,
   ELEMENT_INFO,
-  ELEMENT_STAT_INFO,
+  ELEMENT_STATS,
   MAIN_STATS,
-  MIN_TIER_INFO,
-  STAT_GROUP_INFO,
+  MIN_TIERS,
+  STAT_GROUPS,
   statGroup,
-  statLabel,
   type Element,
   type ElementStat,
   type MinTier,
@@ -28,13 +30,9 @@ interface RelicFiltersProps {
   onReset: () => void;
 }
 
-const STAT_GROUPS = Object.keys(STAT_GROUP_INFO) as StatGroup[];
-const ELEMENT_STATS = Object.keys(ELEMENT_STAT_INFO) as ElementStat[];
-const MIN_TIERS = Object.keys(MIN_TIER_INFO) as MinTier[];
-
-const isStatGroup = (value: string): value is StatGroup => (STAT_GROUPS as string[]).includes(value);
-const isElementStat = (value: string): value is ElementStat => (ELEMENT_STATS as string[]).includes(value);
-const isMinTier = (value: string): value is MinTier => (MIN_TIERS as string[]).includes(value);
+const isStatGroup = (value: string): value is StatGroup => (STAT_GROUPS as readonly string[]).includes(value);
+const isElementStat = (value: string): value is ElementStat => (ELEMENT_STATS as readonly string[]).includes(value);
+const isMinTier = (value: string): value is MinTier => (MIN_TIERS as readonly string[]).includes(value);
 
 const selectClass = "rounded-lg border border-panel-border bg-background px-2 py-1.5 text-sm disabled:opacity-40";
 
@@ -50,6 +48,8 @@ export function RelicFiltersBar({
   onGameLayoutChange,
   onReset,
 }: RelicFiltersProps) {
+  const { t } = useI18n();
+  const copy = t.relics.filters;
   const visibleStats = MAIN_STATS.filter((s) => filters.statGroup === "all" || statGroup(s) === filters.statGroup);
 
   const handleElement = (element: Element) =>
@@ -85,7 +85,7 @@ export function RelicFiltersBar({
   return (
     <section className="flex flex-col gap-3 rounded-2xl border border-panel-border bg-panel p-4">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="w-16 text-sm text-muted">ธาตุ</span>
+        <span className="w-16 text-sm text-muted">{copy.element}</span>
         {ELEMENTS.map((element) => {
           const active = filters.elements.includes(element);
           return (
@@ -100,50 +100,51 @@ export function RelicFiltersBar({
               style={active ? { background: ELEMENT_INFO[element].color } : undefined}
             >
               <span className="size-2.5 rounded-full" style={{ background: ELEMENT_INFO[element].color }} aria-hidden />
-              {ELEMENT_INFO[element].th}
+              {t.elements[element]}
             </button>
           );
         })}
-        <span className="text-xs text-muted">(ไม่เลือก = ทุกธาตุ)</span>
+        <span className="text-xs text-muted">{copy.allElements}</span>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="w-16 text-sm text-muted">ออปชัน</span>
-        <select aria-label="กลุ่มสเตตัสหลัก" value={filters.statGroup} onChange={handleGroup} className={selectClass}>
-          <option value="all">ทุกสาย</option>
+        <span className="w-16 text-sm text-muted">{copy.options}</span>
+        <select aria-label={copy.statGroupAria} value={filters.statGroup} onChange={handleGroup} className={selectClass}>
+          <option value="all">{copy.allGroups}</option>
           {STAT_GROUPS.map((g) => (
             <option key={g} value={g}>
-              {STAT_GROUP_INFO[g]}
+              {t.statGroups[g]}
             </option>
           ))}
         </select>
-        <select aria-label="สเตตัสหลัก" value={filters.mainStat} onChange={handleMainStat} className={selectClass}>
-          <option value="all">ทุกสเตตัสหลัก</option>
+        <select aria-label={copy.mainStatAria} value={filters.mainStat} onChange={handleMainStat} className={selectClass}>
+          <option value="all">{copy.allMainStats}</option>
           {visibleStats.map((s) => (
             <option key={s} value={s}>
-              {statLabel(s)}
+              {t.stats[s] ?? s}
             </option>
           ))}
         </select>
-        <select aria-label="สเตตัสธาตุ" value={filters.elementStat} onChange={handleElementStat} className={selectClass}>
-          <option value="all">สเตตัสธาตุ: ทั้งหมด</option>
+        <select aria-label={copy.elementStatAria} value={filters.elementStat} onChange={handleElementStat} className={selectClass}>
+          <option value="all">{copy.elementStatAll}</option>
           {ELEMENT_STATS.map((s) => (
             <option key={s} value={s}>
-              {ELEMENT_STAT_INFO[s]}
+              {t.elementStats[s]}
             </option>
           ))}
         </select>
         <select
-          aria-label="ความสำคัญตามอาชีพ"
+          aria-label={copy.tierAria}
           value={hasClasses ? filters.minTier : "all"}
           onChange={handleMinTier}
           disabled={!hasClasses}
-          title={hasClasses ? undefined : "เลือกอาชีพก่อน"}
+          title={hasClasses ? undefined : copy.pickClassFirst}
           className={selectClass}
         >
-          {MIN_TIERS.map((t) => (
-            <option key={t} value={t}>
-              ความสำคัญ: {MIN_TIER_INFO[t]}
+          {MIN_TIERS.map((tier) => (
+            <option key={tier} value={tier}>
+              {copy.tierPrefix}
+              {t.minTiers[tier]}
             </option>
           ))}
         </select>
@@ -152,18 +153,18 @@ export function RelicFiltersBar({
       <div className="flex flex-wrap items-center gap-4 text-sm">
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={hideOthers} onChange={(e) => onHideOthersChange(e.target.checked)} />
-          ซ่อนอันที่ไม่ตรงตัวกรอง
+          {copy.hideOthers}
         </label>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={missingOnly} onChange={(e) => onMissingOnlyChange(e.target.checked)} />
-          แสดงเฉพาะที่ยังไม่มี
+          {copy.missingOnly}
         </label>
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={gameLayout} onChange={(e) => onGameLayoutChange(e.target.checked)} />
-          เรียง 3 คอลัมน์แบบในเกม
+          {copy.gameLayout}
         </label>
         <button type="button" onClick={onReset} className="ml-auto text-muted underline hover:text-foreground">
-          ล้างตัวกรอง
+          {copy.reset}
         </button>
       </div>
     </section>

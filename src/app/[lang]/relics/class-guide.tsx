@@ -1,14 +1,18 @@
+"use client";
+
+import { getDictionary } from "@/i18n/dictionaries";
+import { useI18n } from "@/i18n/locale-context";
 import {
   CLASS_GUIDES,
   CLASS_IDS,
-  CLASS_SOURCES,
   TIER_INFO,
   elementTier,
+  statRank,
   statTier,
   type ClassId,
   type Tier,
 } from "@/lib/classes";
-import { ELEMENTS, ELEMENT_INFO, ELEMENT_STAT_INFO, MAIN_STATS, statLabel } from "@/lib/relics";
+import { ELEMENTS, ELEMENT_INFO, MAIN_STATS } from "@/lib/relics";
 
 interface ClassGuidePanelProps {
   classes: readonly ClassId[];
@@ -17,14 +21,14 @@ interface ClassGuidePanelProps {
 
 const SHOWN_TIERS = ["S", "A", "B"] as const satisfies readonly Tier[];
 
-function TierLabel({ tier }: { tier: Tier }) {
+function TierLabel({ tier, label }: { tier: Tier; label: string }) {
   return (
     <span
-      className="inline-flex w-24 shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-bold text-black"
+      className="inline-flex w-28 shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-bold text-black"
       style={{ background: TIER_INFO[tier].color }}
     >
       <span className="rounded-full bg-black/20 px-1.5">{tier}</span>
-      {TIER_INFO[tier].th}
+      {label}
     </span>
   );
 }
@@ -43,19 +47,19 @@ function Pill({ label, tier, dot }: { label: string; tier: Tier; dot?: string })
 }
 
 export function ClassGuidePanel({ classes, onChange }: ClassGuidePanelProps) {
+  const { locale, t } = useI18n();
+  const copy = t.relics.classGuide;
+
   const handleToggle = (id: ClassId) =>
     onChange(classes.includes(id) ? classes.filter((c) => c !== id) : [...classes, id]);
 
-  const guides = classes.map((id) => CLASS_GUIDES[id]);
-  const elementStats = [...new Set(guides.map((g) => g.elementStat))];
+  const elementStats = [...new Set(classes.map((id) => CLASS_GUIDES[id].elementStat))];
 
   return (
     <section className="flex flex-col gap-3 rounded-2xl border border-panel-border bg-panel p-4">
       <div>
-        <h2 className="font-semibold">⚔️ แนวทางตามอาชีพ</h2>
-        <p className="text-xs text-muted">
-          เลือกได้หลายอาชีพ (เช่น ตัวหลัก + ตัวรอง) — ระบบใช้ความสำคัญสูงสุดของแต่ละสเตตัสมาจัดอันดับและใส่สีบนการ์ด
-        </p>
+        <h2 className="font-semibold">{copy.title}</h2>
+        <p className="text-xs text-muted">{copy.intro}</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -74,22 +78,21 @@ export function ClassGuidePanel({ classes, onChange }: ClassGuidePanelProps) {
               style={active ? { background: guide.color, borderColor: guide.color } : undefined}
             >
               <span className="text-sm font-semibold">
-                {guide.th} <span className="font-normal opacity-70">{guide.en}</span>
+                {t.classes[id].name}
+                {locale === "th" && <span className="font-normal opacity-70"> {getDictionary("en").classes[id].name}</span>}
               </span>
-              <span className={`text-[10px] ${active ? "opacity-70" : "text-muted"}`}>{guide.role}</span>
+              <span className={`text-[10px] ${active ? "opacity-70" : "text-muted"}`}>{t.classes[id].role}</span>
             </button>
           );
         })}
       </div>
 
       {classes.length === 0 ? (
-        <p className="rounded-xl bg-background/60 p-3 text-sm text-muted">
-          ยังไม่ได้เลือกอาชีพ — จัดอันดับแบบสมดุล (ให้น้ำหนักตามความหายากอย่างเดียว)
-        </p>
+        <p className="rounded-xl bg-background/60 p-3 text-sm text-muted">{copy.none}</p>
       ) : (
         <div className="flex flex-col gap-2 rounded-xl bg-background/60 p-3">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="w-24 shrink-0 text-xs text-muted">ธาตุที่ควรเก็บ</span>
+            <span className="w-28 shrink-0 text-xs text-muted">{copy.elements}</span>
             {ELEMENTS.flatMap((element) => {
               const tier = elementTier(element, classes);
               return tier === "S" || tier === "A"
@@ -98,44 +101,46 @@ export function ClassGuidePanel({ classes, onChange }: ClassGuidePanelProps) {
                       key={element}
                       tier={tier}
                       dot={ELEMENT_INFO[element].color}
-                      label={`${ELEMENT_INFO[element].th} ${tier === "S" ? "(หลัก)" : "(รอง)"}`}
+                      label={`${t.elements[element]} ${tier === "S" ? copy.primary : copy.secondary}`}
                     />,
                   ]
                 : [];
             })}
-            <span className="text-xs text-muted">· {elementStats.map((s) => ELEMENT_STAT_INFO[s]).join(" / ")}</span>
+            <span className="text-xs text-muted">· {elementStats.map((s) => t.elementStats[s]).join(" / ")}</span>
           </div>
 
           {SHOWN_TIERS.map((tier) => {
-            const stats = MAIN_STATS.filter((stat) => statTier(stat, classes) === tier);
+            const stats = MAIN_STATS.filter((stat) => statTier(stat, classes) === tier).toSorted(
+              (a, b) => statRank(a, classes) - statRank(b, classes),
+            );
             if (stats.length === 0) return null;
             return (
               <div key={tier} className="flex flex-wrap items-center gap-1.5">
-                <TierLabel tier={tier} />
+                <TierLabel tier={tier} label={t.tiers[tier]} />
                 {stats.map((stat) => (
-                  <Pill key={stat} tier={tier} label={statLabel(stat)} />
+                  <Pill key={stat} tier={tier} label={t.stats[stat] ?? stat} />
                 ))}
               </div>
             );
           })}
           <p className="text-[11px] text-muted">
             <span className="mr-1 inline-block size-2 rounded-full align-middle" style={{ background: TIER_INFO.C.color }} />
-            สเตตัสอื่นนอกจากนี้ = ไม่จำเป็นสำหรับอาชีพที่เลือก
+            {copy.others}
           </p>
 
           <ul className="mt-1 flex flex-col gap-1 text-[11px] text-muted">
-            {guides.map((g) => (
-              <li key={g.en}>
-                <span className="font-semibold" style={{ color: g.color }}>
-                  {g.th}
+            {classes.map((id) => (
+              <li key={id}>
+                <span className="font-semibold" style={{ color: CLASS_GUIDES[id].color }}>
+                  {t.classes[id].name}
                 </span>{" "}
-                ({g.path}): {g.note}
+                ({CLASS_GUIDES[id].path}): {t.classes[id].note}
               </li>
             ))}
           </ul>
         </div>
       )}
-      <p className="text-[10px] text-muted">{CLASS_SOURCES}</p>
+      <p className="text-[10px] text-muted">{copy.sources}</p>
     </section>
   );
 }

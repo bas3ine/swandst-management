@@ -3,6 +3,7 @@
 import { use, useMemo } from "react";
 import { browser } from "react-dom";
 import { NumberField } from "@/components/number-field";
+import { useI18n } from "@/i18n/locale-context";
 import {
   SEASONS,
   SEASON_IDS,
@@ -95,6 +96,8 @@ const budgetOf = (inputs: TrackInputs, track: TrackId, days: number): number =>
 
 export function SeasonPlanner() {
   use(browser("Season inputs are stored in localStorage."));
+  const { t } = useI18n();
+  const copy = t.season;
 
   const [inputs, setInputs] = useStoredState<SeasonInputs>("sxs.season.v1", DEFAULT_INPUTS, parseInputs);
   const season = SEASONS[inputs.season];
@@ -145,43 +148,48 @@ export function SeasonPlanner() {
                   inputs.season === id ? "bg-accent font-semibold text-black" : "border border-panel-border text-muted hover:text-foreground"
                 }`}
               >
-                {SEASONS[id].label}
+                {copy.seasons[id]}
               </button>
             ))}
           </div>
           <div className="flex flex-wrap gap-2">
-            <NumberField label="เลเวลตัวละครตอนนี้" value={inputs.charLevel} max={MAX_LEVEL} onChange={(charLevel) => update({ charLevel })} />
-            <NumberField label="EXP เลเวลนี้" suffix="%" value={inputs.charProgress} max={99} onChange={(charProgress) => update({ charProgress })} />
-            <NumberField label="เลเวลตัวละครตอนปิดซีซั่น" value={inputs.charLevelEnd} max={MAX_LEVEL} onChange={(v) => update({ charLevelEnd: v })} />
-            <NumberField label="เหลืออีกกี่วันปิดซีซั่น" suffix="วัน" value={inputs.days} max={365} onChange={(days) => update({ days })} />
+            <NumberField label={copy.charLevel} value={inputs.charLevel} max={MAX_LEVEL} onChange={(charLevel) => update({ charLevel })} />
+            <NumberField label={copy.charExp} suffix="%" value={inputs.charProgress} max={99} onChange={(charProgress) => update({ charProgress })} />
+            <NumberField label={copy.charLevelEnd} value={inputs.charLevelEnd} max={MAX_LEVEL} onChange={(v) => update({ charLevelEnd: v })} />
+            <NumberField label={copy.daysLeft} suffix={copy.days} value={inputs.days} max={365} onChange={(days) => update({ days })} />
           </div>
           <p className="text-xs text-muted">
-            ตันของซีซั่น: สกิล ≤ เลเวลตัวละคร ({charLevelEnd}) · สัตว์เลี้ยง ≤ {trackCap("fantomon", charLevelEnd)} · ช่อง relic ≤{" "}
-            {trackCap("relic", charLevelEnd)} · นับแต้มเฉพาะเลเวลที่เกิน {season.base} (relic เกิน {season.baseRelic})
+            {copy.caps(
+              charLevelEnd,
+              trackCap("fantomon", charLevelEnd),
+              trackCap("relic", charLevelEnd),
+              season.base,
+              season.baseRelic,
+            )}
           </p>
         </div>
 
         <div className="grid min-w-64 grid-cols-2 gap-2 text-center">
           <div className="rounded-xl bg-background/60 p-3">
-            <div className="text-xs text-muted">ตอนนี้</div>
+            <div className="text-xs text-muted">{copy.now}</div>
             <div className="text-2xl font-bold">{starsNow} ⭐</div>
-            <div className="text-xs text-muted">{formatNumber(totalNow)} คะแนน</div>
+            <div className="text-xs text-muted">{formatNumber(totalNow)} {copy.points}</div>
           </div>
           <div className="rounded-xl bg-accent/15 p-3">
-            <div className="text-xs text-muted">ตอนปิดซีซั่น</div>
+            <div className="text-xs text-muted">{copy.end}</div>
             <div className="text-2xl font-bold text-accent">{starsEnd} ⭐</div>
-            <div className="text-xs text-muted">{formatNumber(totalEnd)} คะแนน</div>
+            <div className="text-xs text-muted">{formatNumber(totalEnd)} {copy.points}</div>
           </div>
           {milestone !== null && scoreToMilestone !== null && (
             <p className="col-span-2 text-xs text-muted">
-              รางวัลถัดไป {milestone} ⭐ ต้องการอีก {formatNumber(scoreToMilestone)} คะแนน
+              {copy.nextMilestone(milestone, formatNumber(scoreToMilestone))}
             </p>
           )}
           <div className="col-span-2 text-left text-xs text-muted">
-            <div>ตัวละคร: {formatNumber(charNow)} → {formatNumber(charEnd)}</div>
+            <div>{copy.character}: {formatNumber(charNow)} → {formatNumber(charEnd)}</div>
             {results.map((r) => (
               <div key={r.track}>
-                {TRACKS[r.track].th}: {formatNumber(r.scoreNow)} → {formatNumber(r.scoreEnd)}
+                {copy.tracks[r.track].name}: {formatNumber(r.scoreNow)} → {formatNumber(r.scoreEnd)}
               </div>
             ))}
           </div>
@@ -208,7 +216,7 @@ export function SeasonPlanner() {
         onClick={() => setInputs(DEFAULT_INPUTS)}
         className="self-start text-sm text-muted underline hover:text-foreground"
       >
-        รีเซ็ตค่าทั้งหมด
+        {copy.reset}
       </button>
     </div>
   );
