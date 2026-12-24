@@ -1,0 +1,60 @@
+import Image from "next/image";
+import { asset } from "@/lib/asset";
+import {
+  ELEMENT_INFO,
+  ELEMENT_STAT_INFO,
+  RARITY_INFO,
+  statLabel,
+  type Relic,
+} from "@/lib/relics";
+import { toRoman } from "@/lib/roman";
+
+interface RelicCardProps {
+  relic: Relic;
+  owned: boolean;
+  onToggle: (id: string) => void;
+}
+
+export function RelicCard({ relic, owned, onToggle }: RelicCardProps) {
+  const rarity = RARITY_INFO[relic.rarity];
+  const element = ELEMENT_INFO[relic.element];
+  const handleClick = () => onToggle(relic.id);
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      aria-pressed={owned}
+      title={`${relic.nameTh} (${relic.nameEn})\n${statLabel(relic.mainStat)} · ${ELEMENT_STAT_INFO[relic.elementStat]}${element.th}`}
+      className={`group relative flex flex-col items-center rounded-xl border-2 bg-[#f4f2f7] px-1.5 pb-2 pt-3 text-center shadow-sm transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-accent ${
+        owned ? "border-[#d9d4e2]" : "border-[#d9d4e2]/60"
+      }`}
+    >
+      <span
+        aria-hidden
+        className={`absolute inset-x-3 top-2 aspect-square rounded-full transition ${owned ? "opacity-90" : "opacity-0"}`}
+        style={{ background: `radial-gradient(circle, ${rarity.color} 0%, ${rarity.color}66 40%, transparent 70%)` }}
+      />
+      <Image
+        src={asset(`/relics/${relic.id}.webp`)}
+        alt=""
+        width={72}
+        height={72}
+        unoptimized
+        className={`relative h-auto w-full max-w-[72px] transition ${owned ? "" : "opacity-45 grayscale"}`}
+      />
+      <span className={`relative mt-1 line-clamp-2 min-h-8 text-[11px] leading-4 font-medium ${owned ? "text-[#3a3546]" : "text-[#8d8899]"}`}>
+        {relic.nameTh}
+      </span>
+      <span className="relative mt-1 flex items-center gap-1 text-[10px] text-[#6d6879]">
+        <span className="inline-block size-2 rounded-full" style={{ background: element.color }} aria-hidden />
+        {element.th}
+        <span className="text-[#b5b0c0]">·</span>
+        {relic.area === null ? "การ์ด" : `โซน ${toRoman(relic.area)}`}
+      </span>
+      {owned && (
+        <span className="absolute right-1.5 top-1.5 rounded-full bg-[#6cc070] px-1.5 text-[10px] font-bold text-white">มี</span>
+      )}
+    </button>
+  );
+}

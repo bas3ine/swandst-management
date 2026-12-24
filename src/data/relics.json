@@ -1,0 +1,4623 @@
+{
+ "source": {
+  "gameConfig": "134_156699",
+  "names": "tienguides.com (th)",
+  "extract": "kakotheris.neocities.org/relic_data.js"
+ },
+ "relics": [
+  {
+   "id": "61002",
+   "kingdom": "forest",
+   "order": 0,
+   "rarity": "mythic",
+   "nameTh": "ผลบุญชี้ทาง",
+   "nameEn": "Enlightenment's Fruit",
+   "element": "light",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4033",
+   "setId": "60000",
+   "area": null
+  },
+  {
+   "id": "61005",
+   "kingdom": "forest",
+   "order": 1,
+   "rarity": "mythic",
+   "nameTh": "เขาสัตว์อุดมสมบูรณ์",
+   "nameEn": "Horn of Abundance",
+   "element": "light",
+   "mainStat": "DmgAddPercent",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60000",
+   "area": null
+  },
+  {
+   "id": "61102",
+   "kingdom": "forest",
+   "order": 2,
+   "rarity": "mythic",
+   "nameTh": "กาแห่งความละโมบ",
+   "nameEn": "Avarice Jug",
+   "element": "dark",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4033",
+   "setId": "60001",
+   "area": null
+  },
+  {
+   "id": "61108",
+   "kingdom": "forest",
+   "order": 3,
+   "rarity": "mythic",
+   "nameTh": "กล่องมารหายนะ",
+   "nameEn": "Blight Casket",
+   "element": "dark",
+   "mainStat": "BaseSpeedPercent",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60001",
+   "area": null
+  },
+  {
+   "id": "61202",
+   "kingdom": "forest",
+   "order": 4,
+   "rarity": "mythic",
+   "nameTh": "ธนูเทพจันทราไล่ล่า",
+   "nameEn": "Lunar Pursuit Bow",
+   "element": "wind",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4033",
+   "setId": "60002",
+   "area": null
+  },
+  {
+   "id": "61205",
+   "kingdom": "forest",
+   "order": 5,
+   "rarity": "mythic",
+   "nameTh": "พิณเป่าพายุ",
+   "nameEn": "Stormcaller's Lyre",
+   "element": "wind",
+   "mainStat": "BaseAttackPercent",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60002",
+   "area": null
+  },
+  {
+   "id": "61301",
+   "kingdom": "forest",
+   "order": 6,
+   "rarity": "mythic",
+   "nameTh": "ด้ามดาบนางพราย",
+   "nameEn": "Nymph's Sword Hilt",
+   "element": "water",
+   "mainStat": "CritRatePercent",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60003",
+   "area": null
+  },
+  {
+   "id": "61302",
+   "kingdom": "forest",
+   "order": 7,
+   "rarity": "mythic",
+   "nameTh": "ตะกร้ามรกตกำเนิดน้ำ",
+   "nameEn": "Aquaborn Cradle",
+   "element": "water",
+   "mainStat": "CritAvoidPercent",
+   "elementStat": "resist",
+   "curve": "4023",
+   "setId": "60003",
+   "area": null
+  },
+  {
+   "id": "61403",
+   "kingdom": "forest",
+   "order": 8,
+   "rarity": "mythic",
+   "nameTh": "ผลึกไฟหัวใจมังกร",
+   "nameEn": "Dragonheart Inferno",
+   "element": "fire",
+   "mainStat": "BaseMaxHpPercent",
+   "elementStat": "resist",
+   "curve": "4023",
+   "setId": "60004",
+   "area": null
+  },
+  {
+   "id": "61408",
+   "kingdom": "forest",
+   "order": 9,
+   "rarity": "mythic",
+   "nameTh": "บุปผาเพลิงจอมปลอม",
+   "nameEn": "Hellbloom Delusion",
+   "element": "fire",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60004",
+   "area": null
+  },
+  {
+   "id": "61513",
+   "kingdom": "forest",
+   "order": 10,
+   "rarity": "legendary",
+   "nameTh": "แหวนไร้มลทิน",
+   "nameEn": "Flawless Band",
+   "element": "light",
+   "mainStat": "BaseMaxHpPercent",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60100",
+   "area": null
+  },
+  {
+   "id": "61514",
+   "kingdom": "forest",
+   "order": 11,
+   "rarity": "legendary",
+   "nameTh": "ขวานราชาทองคำ",
+   "nameEn": "Golden Monarch's Axe",
+   "element": "light",
+   "mainStat": "BaseSpeedPercent",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60100",
+   "area": 2
+  },
+  {
+   "id": "61515",
+   "kingdom": "forest",
+   "order": 12,
+   "rarity": "legendary",
+   "nameTh": "ราชินีผู้ประเสริฐ",
+   "nameEn": "Exalted Queen",
+   "element": "light",
+   "mainStat": "DmgAddPercent",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60100",
+   "area": 5
+  },
+  {
+   "id": "61516",
+   "kingdom": "forest",
+   "order": 13,
+   "rarity": "legendary",
+   "nameTh": "ทวนสายฟ้าพิพากษา",
+   "nameEn": "Thunderbolt Halberd",
+   "element": "light",
+   "mainStat": "DmgReducePercent",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60100",
+   "area": 11
+  },
+  {
+   "id": "61601",
+   "kingdom": "forest",
+   "order": 14,
+   "rarity": "legendary",
+   "nameTh": "กุญแจออบซิเดียน",
+   "nameEn": "Obsidian Key",
+   "element": "dark",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4032",
+   "setId": "60101",
+   "area": 10
+  },
+  {
+   "id": "61602",
+   "kingdom": "forest",
+   "order": 15,
+   "rarity": "legendary",
+   "nameTh": "ลูกเต๋าหลอกลวง",
+   "nameEn": "Trickster's Dice",
+   "element": "dark",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4032",
+   "setId": "60101",
+   "area": 16
+  },
+  {
+   "id": "61603",
+   "kingdom": "forest",
+   "order": 16,
+   "rarity": "legendary",
+   "nameTh": "กระจกราตรี",
+   "nameEn": "Night's Vanity Mirror",
+   "element": "dark",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4032",
+   "setId": "60101",
+   "area": null
+  },
+  {
+   "id": "61604",
+   "kingdom": "forest",
+   "order": 17,
+   "rarity": "legendary",
+   "nameTh": "โกเลมปีศาจน้อย",
+   "nameEn": "Imp's Statuette",
+   "element": "dark",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4032",
+   "setId": "60101",
+   "area": 17
+  },
+  {
+   "id": "61713",
+   "kingdom": "forest",
+   "order": 18,
+   "rarity": "legendary",
+   "nameTh": "ลูกศรแม่นยำ",
+   "nameEn": "Truestrike Arrow",
+   "element": "wind",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60102",
+   "area": 8
+  },
+  {
+   "id": "61714",
+   "kingdom": "forest",
+   "order": 19,
+   "rarity": "legendary",
+   "nameTh": "กวีสายลมภาพลวงตา",
+   "nameEn": "Windscape Reverie",
+   "element": "wind",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60102",
+   "area": 4
+  },
+  {
+   "id": "61715",
+   "kingdom": "forest",
+   "order": 20,
+   "rarity": "legendary",
+   "nameTh": "ที่คาดผมบุรษล่าลม",
+   "nameEn": "Zephyr Headband",
+   "element": "wind",
+   "mainStat": "MaxHp",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60102",
+   "area": 1
+  },
+  {
+   "id": "61716",
+   "kingdom": "forest",
+   "order": 21,
+   "rarity": "legendary",
+   "nameTh": "ขลุ่ยแห่งช่วงเวลา",
+   "nameEn": "Chronoflute",
+   "element": "wind",
+   "mainStat": "Speed",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60102",
+   "area": 12
+  },
+  {
+   "id": "61801",
+   "kingdom": "forest",
+   "order": 22,
+   "rarity": "legendary",
+   "nameTh": "เกราะแขนจิตสงบ",
+   "nameEn": "Stillwater Vambrace",
+   "element": "water",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4032",
+   "setId": "60103",
+   "area": 3
+  },
+  {
+   "id": "61802",
+   "kingdom": "forest",
+   "order": 23,
+   "rarity": "legendary",
+   "nameTh": "ถ้วยชาโพล้เพล้",
+   "nameEn": "Twilight Teacup",
+   "element": "water",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4032",
+   "setId": "60103",
+   "area": 13
+  },
+  {
+   "id": "61803",
+   "kingdom": "forest",
+   "order": 24,
+   "rarity": "legendary",
+   "nameTh": "ตุ้มหูปลาคู่",
+   "nameEn": "Pisces Earrings",
+   "element": "water",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4032",
+   "setId": "60103",
+   "area": 9
+  },
+  {
+   "id": "61804",
+   "kingdom": "forest",
+   "order": 25,
+   "rarity": "legendary",
+   "nameTh": "ขวดหอมแปรธาตุ",
+   "nameEn": "Alchemist's Perfume",
+   "element": "water",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4032",
+   "setId": "60103",
+   "area": 6
+  },
+  {
+   "id": "61905",
+   "kingdom": "forest",
+   "order": 26,
+   "rarity": "legendary",
+   "nameTh": "โซ่ระบำเพลิงมาร",
+   "nameEn": "Phantomfire Chain",
+   "element": "fire",
+   "mainStat": "EffectRate",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60104",
+   "area": 15
+  },
+  {
+   "id": "61906",
+   "kingdom": "forest",
+   "order": 27,
+   "rarity": "legendary",
+   "nameTh": "แตรไฟแค้นเผาทุ่ง",
+   "nameEn": "Wildfire Horn",
+   "element": "fire",
+   "mainStat": "ElementResistance",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60104",
+   "area": 14
+  },
+  {
+   "id": "61907",
+   "kingdom": "forest",
+   "order": 28,
+   "rarity": "legendary",
+   "nameTh": "ห่วงเถ้าถ่าน",
+   "nameEn": "Ashen Hoop",
+   "element": "fire",
+   "mainStat": "KongFuMaster",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60104",
+   "area": 7
+  },
+  {
+   "id": "61908",
+   "kingdom": "forest",
+   "order": 29,
+   "rarity": "legendary",
+   "nameTh": "ธนูวีรบุรุษ",
+   "nameEn": "Burst Arrow",
+   "element": "fire",
+   "mainStat": "KongFuResistance",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60104",
+   "area": null
+  },
+  {
+   "id": "62005",
+   "kingdom": "forest",
+   "order": 30,
+   "rarity": "epic",
+   "nameTh": "ด้วงลึกลับ",
+   "nameEn": "Mystic Scarab",
+   "element": "light",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60120",
+   "area": 7
+  },
+  {
+   "id": "62006",
+   "kingdom": "forest",
+   "order": 31,
+   "rarity": "epic",
+   "nameTh": "หมวกหิ่งห้อย",
+   "nameEn": "Glowshroom Cap",
+   "element": "light",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60120",
+   "area": 13
+  },
+  {
+   "id": "62007",
+   "kingdom": "forest",
+   "order": 32,
+   "rarity": "epic",
+   "nameTh": "ม้วนภาพแสงแรก",
+   "nameEn": "Dawn's Scroll",
+   "element": "light",
+   "mainStat": "Attack",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60120",
+   "area": 16
+  },
+  {
+   "id": "62008",
+   "kingdom": "forest",
+   "order": 33,
+   "rarity": "epic",
+   "nameTh": "ปีกผีเสื้อผลึก",
+   "nameEn": "Prismwing",
+   "element": "light",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60120",
+   "area": 15
+  },
+  {
+   "id": "62113",
+   "kingdom": "forest",
+   "order": 34,
+   "rarity": "epic",
+   "nameTh": "คริสตัลความฝัน",
+   "nameEn": "Crystal of Phantasma",
+   "element": "dark",
+   "mainStat": "BaseAttackPercent",
+   "elementStat": "damage",
+   "curve": "4021",
+   "setId": "60121",
+   "area": 1
+  },
+  {
+   "id": "62114",
+   "kingdom": "forest",
+   "order": 35,
+   "rarity": "epic",
+   "nameTh": "เข็มกลัดหางแมงป่อง",
+   "nameEn": "Scorpion Tail Brooch",
+   "element": "dark",
+   "mainStat": "BaseDefencePercent",
+   "elementStat": "resist",
+   "curve": "4021",
+   "setId": "60121",
+   "area": 4
+  },
+  {
+   "id": "62115",
+   "kingdom": "forest",
+   "order": 36,
+   "rarity": "epic",
+   "nameTh": "ผ้าปิดตาใยแมงมุม",
+   "nameEn": "Spiderweb Eyepatch",
+   "element": "dark",
+   "mainStat": "BaseMaxHpPercent",
+   "elementStat": "resist",
+   "curve": "4021",
+   "setId": "60121",
+   "area": 2
+  },
+  {
+   "id": "62116",
+   "kingdom": "forest",
+   "order": 37,
+   "rarity": "epic",
+   "nameTh": "มงกุฎหนาม",
+   "nameEn": "Crown of Tendrils",
+   "element": "dark",
+   "mainStat": "BaseSpeedPercent",
+   "elementStat": "damage",
+   "curve": "4021",
+   "setId": "60121",
+   "area": 11
+  },
+  {
+   "id": "62201",
+   "kingdom": "forest",
+   "order": 38,
+   "rarity": "epic",
+   "nameTh": "กรงเล็บล่าจิ้งจอก",
+   "nameEn": "Fox Hunter's Claw",
+   "element": "wind",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60122",
+   "area": null
+  },
+  {
+   "id": "62202",
+   "kingdom": "forest",
+   "order": 39,
+   "rarity": "epic",
+   "nameTh": "หนังสติ๊กตามลม",
+   "nameEn": "Windrunner's Sling",
+   "element": "wind",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60122",
+   "area": 9
+  },
+  {
+   "id": "62203",
+   "kingdom": "forest",
+   "order": 40,
+   "rarity": "epic",
+   "nameTh": "ขลุ่ยผู้เอ่ยภาษาลม",
+   "nameEn": "Windwhisper's Flute",
+   "element": "wind",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60122",
+   "area": 5
+  },
+  {
+   "id": "62204",
+   "kingdom": "forest",
+   "order": 41,
+   "rarity": "epic",
+   "nameTh": "นกหวีดสอดแนม",
+   "nameEn": "Scout's Whistle",
+   "element": "wind",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60122",
+   "area": 14
+  },
+  {
+   "id": "62309",
+   "kingdom": "forest",
+   "order": 42,
+   "rarity": "epic",
+   "nameTh": "แจกันน้ำค้างโชคดี",
+   "nameEn": "Lucky Dewdrop Vial",
+   "element": "water",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4021",
+   "setId": "60123",
+   "area": null
+  },
+  {
+   "id": "62310",
+   "kingdom": "forest",
+   "order": 43,
+   "rarity": "epic",
+   "nameTh": "ใยแมงมุมน้ำ",
+   "nameEn": "Waterflow Veil",
+   "element": "water",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4021",
+   "setId": "60123",
+   "area": 8
+  },
+  {
+   "id": "62311",
+   "kingdom": "forest",
+   "order": 44,
+   "rarity": "epic",
+   "nameTh": "ศพของนักล่า",
+   "nameEn": "Hunter's Requiem",
+   "element": "water",
+   "mainStat": "KongFuMaster",
+   "elementStat": "damage",
+   "curve": "4021",
+   "setId": "60123",
+   "area": 12
+  },
+  {
+   "id": "62312",
+   "kingdom": "forest",
+   "order": 45,
+   "rarity": "epic",
+   "nameTh": "กระบอกไม้ไผ่",
+   "nameEn": "Bubble Tube",
+   "element": "water",
+   "mainStat": "KongFuResistance",
+   "elementStat": "resist",
+   "curve": "4021",
+   "setId": "60123",
+   "area": 6
+  },
+  {
+   "id": "62405",
+   "kingdom": "forest",
+   "order": 46,
+   "rarity": "epic",
+   "nameTh": "คบเพลิงนักระบำไฟ",
+   "nameEn": "Flame Dancer",
+   "element": "fire",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60124",
+   "area": 10
+  },
+  {
+   "id": "62406",
+   "kingdom": "forest",
+   "order": 47,
+   "rarity": "epic",
+   "nameTh": "เข็มขัดอสรพิษไฟ",
+   "nameEn": "Fire Serpent Belt",
+   "element": "fire",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60124",
+   "area": 17
+  },
+  {
+   "id": "62407",
+   "kingdom": "forest",
+   "order": 48,
+   "rarity": "epic",
+   "nameTh": "บูมเมอแรงประกายไฟ",
+   "nameEn": "Spark Boomerang",
+   "element": "fire",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60124",
+   "area": null
+  },
+  {
+   "id": "62408",
+   "kingdom": "forest",
+   "order": 49,
+   "rarity": "epic",
+   "nameTh": "หีบจุดไฟจินตนาการ",
+   "nameEn": "Mirage Tinder Box",
+   "element": "fire",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60124",
+   "area": 3
+  },
+  {
+   "id": "62513",
+   "kingdom": "forest",
+   "order": 50,
+   "rarity": "rare",
+   "nameTh": "ภาพสะท้อนงดงาม",
+   "nameEn": "Luminous Silhouette",
+   "element": "light",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60140",
+   "area": null
+  },
+  {
+   "id": "62514",
+   "kingdom": "forest",
+   "order": 51,
+   "rarity": "rare",
+   "nameTh": "เต่าทองลายดาว",
+   "nameEn": "Star Ladybug",
+   "element": "light",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60140",
+   "area": 1
+  },
+  {
+   "id": "62515",
+   "kingdom": "forest",
+   "order": 52,
+   "rarity": "rare",
+   "nameTh": "สร้อยหินเรืองรอง",
+   "nameEn": "Lunaglow Pendant",
+   "element": "light",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60140",
+   "area": 3
+  },
+  {
+   "id": "62516",
+   "kingdom": "forest",
+   "order": 53,
+   "rarity": "rare",
+   "nameTh": "เลนส์ผู้เสี่ยงภัย",
+   "nameEn": "Explorer's Lens",
+   "element": "light",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60140",
+   "area": 10
+  },
+  {
+   "id": "62605",
+   "kingdom": "forest",
+   "order": 54,
+   "rarity": "rare",
+   "nameTh": "เขี้ยวโกเล็ม",
+   "nameEn": "Goblin's Fang",
+   "element": "dark",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60141",
+   "area": 17
+  },
+  {
+   "id": "62606",
+   "kingdom": "forest",
+   "order": 55,
+   "rarity": "rare",
+   "nameTh": "ผมปลอมโกเล็ม",
+   "nameEn": "Goblin's Wig",
+   "element": "dark",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60141",
+   "area": 6
+  },
+  {
+   "id": "62607",
+   "kingdom": "forest",
+   "order": 56,
+   "rarity": "rare",
+   "nameTh": "เกราะกระดูกโกเล็ม",
+   "nameEn": "Goblin Bone Armor",
+   "element": "dark",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60141",
+   "area": 8
+  },
+  {
+   "id": "62608",
+   "kingdom": "forest",
+   "order": 57,
+   "rarity": "rare",
+   "nameTh": "หนวดโกเล็ม",
+   "nameEn": "Goblin's Whiskers",
+   "element": "dark",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60141",
+   "area": 15
+  },
+  {
+   "id": "62705",
+   "kingdom": "forest",
+   "order": 58,
+   "rarity": "rare",
+   "nameTh": "ผลไม้ลงโทษ",
+   "nameEn": "Fruit of Retribution",
+   "element": "wind",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60142",
+   "area": 12
+  },
+  {
+   "id": "62706",
+   "kingdom": "forest",
+   "order": 59,
+   "rarity": "rare",
+   "nameTh": "ฟังเสียงลม",
+   "nameEn": "Whispers of the Wind",
+   "element": "wind",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60142",
+   "area": 9
+  },
+  {
+   "id": "62707",
+   "kingdom": "forest",
+   "order": 60,
+   "rarity": "rare",
+   "nameTh": "พวงมาลัยสันติ",
+   "nameEn": "Wreath of Peace",
+   "element": "wind",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60142",
+   "area": null
+  },
+  {
+   "id": "62708",
+   "kingdom": "forest",
+   "order": 61,
+   "rarity": "rare",
+   "nameTh": "กังหันลมใบไม้",
+   "nameEn": "Leaf Windmill",
+   "element": "wind",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60142",
+   "area": 7
+  },
+  {
+   "id": "62809",
+   "kingdom": "forest",
+   "order": 62,
+   "rarity": "rare",
+   "nameTh": "สร้อยข้อมือไข่มุก",
+   "nameEn": "Pearl Bracelet",
+   "element": "water",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60143",
+   "area": 4
+  },
+  {
+   "id": "62810",
+   "kingdom": "forest",
+   "order": 63,
+   "rarity": "rare",
+   "nameTh": "หินลายน้ำ",
+   "nameEn": "Ripple Stone",
+   "element": "water",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60143",
+   "area": 14
+  },
+  {
+   "id": "62811",
+   "kingdom": "forest",
+   "order": 64,
+   "rarity": "rare",
+   "nameTh": "ขวดลอยน้ำ",
+   "nameEn": "Drifting Bottle",
+   "element": "water",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60143",
+   "area": 11
+  },
+  {
+   "id": "62812",
+   "kingdom": "forest",
+   "order": 65,
+   "rarity": "rare",
+   "nameTh": "ใบไม้คริสตัล",
+   "nameEn": "Crystal Leaf",
+   "element": "water",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60143",
+   "area": null
+  },
+  {
+   "id": "62901",
+   "kingdom": "forest",
+   "order": 66,
+   "rarity": "rare",
+   "nameTh": "ตราไฟโคลน",
+   "nameEn": "Muddy Wax Seal",
+   "element": "fire",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60144",
+   "area": 16
+  },
+  {
+   "id": "62902",
+   "kingdom": "forest",
+   "order": 67,
+   "rarity": "rare",
+   "nameTh": "เกาลัดไหม้",
+   "nameEn": "Charstnut",
+   "element": "fire",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60144",
+   "area": 2
+  },
+  {
+   "id": "62903",
+   "kingdom": "forest",
+   "order": 68,
+   "rarity": "rare",
+   "nameTh": "ปากกาขนไก่งวง",
+   "nameEn": "Firebird Quill",
+   "element": "fire",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60144",
+   "area": 13
+  },
+  {
+   "id": "62904",
+   "kingdom": "forest",
+   "order": 69,
+   "rarity": "rare",
+   "nameTh": "หินแร่พิสดาร",
+   "nameEn": "Mystic Firestone",
+   "element": "fire",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60144",
+   "area": 5
+  },
+  {
+   "id": "61001",
+   "kingdom": "mountain",
+   "order": 0,
+   "rarity": "mythic",
+   "nameTh": "กำเนิด ZERO",
+   "nameEn": "Prime Dynamo",
+   "element": "light",
+   "mainStat": "Attack",
+   "elementStat": "resist",
+   "curve": "4033",
+   "setId": "60000",
+   "area": null
+  },
+  {
+   "id": "61007",
+   "kingdom": "mountain",
+   "order": 1,
+   "rarity": "mythic",
+   "nameTh": "ยอดแสงสว่าง",
+   "nameEn": "Pinnacle Radiance",
+   "element": "light",
+   "mainStat": "CritPowerPercent",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60000",
+   "area": null
+  },
+  {
+   "id": "61104",
+   "kingdom": "mountain",
+   "order": 2,
+   "rarity": "mythic",
+   "nameTh": "นาฬิกาอวสาน",
+   "nameEn": "Doomsday Chronometer",
+   "element": "dark",
+   "mainStat": "Speed",
+   "elementStat": "resist",
+   "curve": "4033",
+   "setId": "60001",
+   "area": null
+  },
+  {
+   "id": "61107",
+   "kingdom": "mountain",
+   "order": 3,
+   "rarity": "mythic",
+   "nameTh": "กุญแจมารคำนวณ",
+   "nameEn": "Clockwork Arcanum",
+   "element": "dark",
+   "mainStat": "BaseMaxHpPercent",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60001",
+   "area": null
+  },
+  {
+   "id": "61203",
+   "kingdom": "mountain",
+   "order": 4,
+   "rarity": "mythic",
+   "nameTh": "ตาชั่งประเมินเหตุ",
+   "nameEn": "Scales of Order",
+   "element": "wind",
+   "mainStat": "MaxHp",
+   "elementStat": "damage",
+   "curve": "4033",
+   "setId": "60002",
+   "area": null
+  },
+  {
+   "id": "61206",
+   "kingdom": "mountain",
+   "order": 5,
+   "rarity": "mythic",
+   "nameTh": "กงล้อฝืนชะตา",
+   "nameEn": "Eternal Gale Wheel",
+   "element": "wind",
+   "mainStat": "BaseDefencePercent",
+   "elementStat": "resist",
+   "curve": "4023",
+   "setId": "60002",
+   "area": null
+  },
+  {
+   "id": "61304",
+   "kingdom": "mountain",
+   "order": 6,
+   "rarity": "mythic",
+   "nameTh": "น้ำค้างเลียนแบบชีวิต",
+   "nameEn": "Genesis Dew",
+   "element": "water",
+   "mainStat": "BlockPercent",
+   "elementStat": "resist",
+   "curve": "4023",
+   "setId": "60003",
+   "area": null
+  },
+  {
+   "id": "61308",
+   "kingdom": "mountain",
+   "order": 7,
+   "rarity": "mythic",
+   "nameTh": "โลงสวดทะเลทราย",
+   "nameEn": "Sandfall Sarcophagus",
+   "element": "water",
+   "mainStat": "Defence",
+   "elementStat": "damage",
+   "curve": "4033",
+   "setId": "60003",
+   "area": null
+  },
+  {
+   "id": "61402",
+   "kingdom": "mountain",
+   "order": 8,
+   "rarity": "mythic",
+   "nameTh": "ดวงตาเปลวไฟวิเศษ",
+   "nameEn": "Ignis Oculus",
+   "element": "fire",
+   "mainStat": "BaseDefencePercent",
+   "elementStat": "resist",
+   "curve": "4023",
+   "setId": "60004",
+   "area": null
+  },
+  {
+   "id": "61405",
+   "kingdom": "mountain",
+   "order": 9,
+   "rarity": "mythic",
+   "nameTh": "บัลลังก์อัคคีชั่วนิรันดร์",
+   "nameEn": "Everburn Throne",
+   "element": "fire",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60004",
+   "area": null
+  },
+  {
+   "id": "61501",
+   "kingdom": "mountain",
+   "order": 10,
+   "rarity": "legendary",
+   "nameTh": "มงกุฎปลดพันธนาการ",
+   "nameEn": "Crown of Unbinding",
+   "element": "light",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4032",
+   "setId": "60200",
+   "area": 5
+  },
+  {
+   "id": "61502",
+   "kingdom": "mountain",
+   "order": 11,
+   "rarity": "legendary",
+   "nameTh": "ถุงสมบัติผู้รอบรู้",
+   "nameEn": "Omniscient Satchel",
+   "element": "light",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4032",
+   "setId": "60200",
+   "area": 13
+  },
+  {
+   "id": "61503",
+   "kingdom": "mountain",
+   "order": 12,
+   "rarity": "legendary",
+   "nameTh": "ถุงมือลายดาว",
+   "nameEn": "Astral Gauntlets",
+   "element": "light",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4032",
+   "setId": "60200",
+   "area": 8
+  },
+  {
+   "id": "61504",
+   "kingdom": "mountain",
+   "order": 13,
+   "rarity": "legendary",
+   "nameTh": "คำบัญชาจากแสง",
+   "nameEn": "Luminous Edict",
+   "element": "light",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4032",
+   "setId": "60200",
+   "area": 2
+  },
+  {
+   "id": "61605",
+   "kingdom": "mountain",
+   "order": 14,
+   "rarity": "legendary",
+   "nameTh": "ทองคำหมื่นมาร",
+   "nameEn": "Pandemonium Ingot",
+   "element": "dark",
+   "mainStat": "MaxHp",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60201",
+   "area": 6
+  },
+  {
+   "id": "61606",
+   "kingdom": "mountain",
+   "order": 15,
+   "rarity": "legendary",
+   "nameTh": "นาฬิกาทรายมายา",
+   "nameEn": "Phantom Hourglass",
+   "element": "dark",
+   "mainStat": "Speed",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60201",
+   "area": 16
+  },
+  {
+   "id": "61607",
+   "kingdom": "mountain",
+   "order": 16,
+   "rarity": "legendary",
+   "nameTh": "แส้คาถาหุบเหว",
+   "nameEn": "Abyssal Glyph Whip",
+   "element": "dark",
+   "mainStat": "ElementMaster",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60201",
+   "area": null
+  },
+  {
+   "id": "61608",
+   "kingdom": "mountain",
+   "order": 17,
+   "rarity": "legendary",
+   "nameTh": "กระจกบังตะวัน",
+   "nameEn": "Eclipse Mirror",
+   "element": "dark",
+   "mainStat": "EffectDodge",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60201",
+   "area": 12
+  },
+  {
+   "id": "61705",
+   "kingdom": "mountain",
+   "order": 18,
+   "rarity": "legendary",
+   "nameTh": "ธงแห่งโชคชะตา",
+   "nameEn": "Fate's Grand Banner",
+   "element": "wind",
+   "mainStat": "ElementMaster",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60202",
+   "area": 14
+  },
+  {
+   "id": "61706",
+   "kingdom": "mountain",
+   "order": 19,
+   "rarity": "legendary",
+   "nameTh": "เหรียญนางแอ่นพายุ",
+   "nameEn": "Stormswallow Medal",
+   "element": "wind",
+   "mainStat": "ElementResistance",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60202",
+   "area": 17
+  },
+  {
+   "id": "61707",
+   "kingdom": "mountain",
+   "order": 20,
+   "rarity": "legendary",
+   "nameTh": "ทวนสายลมยะเยือก",
+   "nameEn": "Frostbite Lance",
+   "element": "wind",
+   "mainStat": "KongFuMaster",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60202",
+   "area": null
+  },
+  {
+   "id": "61708",
+   "kingdom": "mountain",
+   "order": 21,
+   "rarity": "legendary",
+   "nameTh": "ใบพัดคลื่นร้อน",
+   "nameEn": "Heat Propulsor",
+   "element": "wind",
+   "mainStat": "KongFuResistance",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60202",
+   "area": 10
+  },
+  {
+   "id": "61805",
+   "kingdom": "mountain",
+   "order": 22,
+   "rarity": "legendary",
+   "nameTh": "เครื่องทำภาพสะท้อน",
+   "nameEn": "Mirror of Reflections",
+   "element": "water",
+   "mainStat": "ElementMaster",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60203",
+   "area": 15
+  },
+  {
+   "id": "61806",
+   "kingdom": "mountain",
+   "order": 23,
+   "rarity": "legendary",
+   "nameTh": "ยันต์นกเต้นระบำ",
+   "nameEn": "Waterfowl Charm",
+   "element": "water",
+   "mainStat": "ElementResistance",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60203",
+   "area": 1
+  },
+  {
+   "id": "61807",
+   "kingdom": "mountain",
+   "order": 24,
+   "rarity": "legendary",
+   "nameTh": "ขวดกำเนิดความลับ",
+   "nameEn": "Blue Enigma",
+   "element": "water",
+   "mainStat": "EffectRate",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60203",
+   "area": 4
+  },
+  {
+   "id": "61808",
+   "kingdom": "mountain",
+   "order": 25,
+   "rarity": "legendary",
+   "nameTh": "หีบทำความเย็น",
+   "nameEn": "Frost Casket",
+   "element": "water",
+   "mainStat": "KongFuResistance",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60203",
+   "area": 11
+  },
+  {
+   "id": "61913",
+   "kingdom": "mountain",
+   "order": 26,
+   "rarity": "legendary",
+   "nameTh": "ก้ามดาวเพลิง",
+   "nameEn": "Starcleaver",
+   "element": "fire",
+   "mainStat": "CritRatePercent",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60204",
+   "area": 3
+  },
+  {
+   "id": "61914",
+   "kingdom": "mountain",
+   "order": 27,
+   "rarity": "legendary",
+   "nameTh": "แผ่นศิลาเผาปฐพี",
+   "nameEn": "Geocore Tablet",
+   "element": "fire",
+   "mainStat": "CritAvoidPercent",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60204",
+   "area": 9
+  },
+  {
+   "id": "61915",
+   "kingdom": "mountain",
+   "order": 28,
+   "rarity": "legendary",
+   "nameTh": "เครื่องพ่นไฟ",
+   "nameEn": "Carapace Flamethrower",
+   "element": "fire",
+   "mainStat": "BlockAvoidPercent",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60204",
+   "area": 7
+  },
+  {
+   "id": "61916",
+   "kingdom": "mountain",
+   "order": 29,
+   "rarity": "legendary",
+   "nameTh": "ยันต์ออโรโบรอส",
+   "nameEn": "Ouroboros Charm",
+   "element": "fire",
+   "mainStat": "BlockPercent",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60204",
+   "area": 18
+  },
+  {
+   "id": "62013",
+   "kingdom": "mountain",
+   "order": 30,
+   "rarity": "epic",
+   "nameTh": "เครื่องตรวจจับทอง",
+   "nameEn": "Gold Seeker",
+   "element": "light",
+   "mainStat": "BaseAttackPercent",
+   "elementStat": "damage",
+   "curve": "4021",
+   "setId": "60220",
+   "area": 6
+  },
+  {
+   "id": "62014",
+   "kingdom": "mountain",
+   "order": 31,
+   "rarity": "epic",
+   "nameTh": "ตะเกียงคนตาบอด",
+   "nameEn": "Warm Lantern",
+   "element": "light",
+   "mainStat": "BaseDefencePercent",
+   "elementStat": "resist",
+   "curve": "4021",
+   "setId": "60220",
+   "area": null
+  },
+  {
+   "id": "62015",
+   "kingdom": "mountain",
+   "order": 32,
+   "rarity": "epic",
+   "nameTh": "ค้อนแสงกัมปนาท",
+   "nameEn": "Thunderbolt Maul",
+   "element": "light",
+   "mainStat": "BaseMaxHpPercent",
+   "elementStat": "resist",
+   "curve": "4021",
+   "setId": "60220",
+   "area": 11
+  },
+  {
+   "id": "62016",
+   "kingdom": "mountain",
+   "order": 33,
+   "rarity": "epic",
+   "nameTh": "ระเบิดควันพรางแสง",
+   "nameEn": "Luminbomb",
+   "element": "light",
+   "mainStat": "BaseSpeedPercent",
+   "elementStat": "damage",
+   "curve": "4021",
+   "setId": "60220",
+   "area": 14
+  },
+  {
+   "id": "62101",
+   "kingdom": "mountain",
+   "order": 34,
+   "rarity": "epic",
+   "nameTh": "ตรวนผู้ถูกเนรเทศ",
+   "nameEn": "Exile's Shackles",
+   "element": "dark",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60221",
+   "area": 18
+  },
+  {
+   "id": "62102",
+   "kingdom": "mountain",
+   "order": 35,
+   "rarity": "epic",
+   "nameTh": "ตัวต่อเครื่องกล",
+   "nameEn": "Cogwork Blocks",
+   "element": "dark",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60221",
+   "area": 10
+  },
+  {
+   "id": "62103",
+   "kingdom": "mountain",
+   "order": 36,
+   "rarity": "epic",
+   "nameTh": "ตุ๊กตาพลังเวท",
+   "nameEn": "Arcane Doll",
+   "element": "dark",
+   "mainStat": "MaxHp",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60221",
+   "area": 7
+  },
+  {
+   "id": "62104",
+   "kingdom": "mountain",
+   "order": 37,
+   "rarity": "epic",
+   "nameTh": "โซ่นักดาบมาร",
+   "nameEn": "Spellblade Fetters",
+   "element": "dark",
+   "mainStat": "Speed",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60221",
+   "area": 13
+  },
+  {
+   "id": "62209",
+   "kingdom": "mountain",
+   "order": 38,
+   "rarity": "epic",
+   "nameTh": "กระสุนร้าววาโย",
+   "nameEn": "Windrend Shell",
+   "element": "wind",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4021",
+   "setId": "60222",
+   "area": 3
+  },
+  {
+   "id": "62210",
+   "kingdom": "mountain",
+   "order": 39,
+   "rarity": "epic",
+   "nameTh": "ธนูกลไก",
+   "nameEn": "Mechanical Arrow",
+   "element": "wind",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4021",
+   "setId": "60222",
+   "area": 9
+  },
+  {
+   "id": "62211",
+   "kingdom": "mountain",
+   "order": 40,
+   "rarity": "epic",
+   "nameTh": "เหล็กในผึ้งยักษ์",
+   "nameEn": "Megastinger",
+   "element": "wind",
+   "mainStat": "ElementMaster",
+   "elementStat": "damage",
+   "curve": "4021",
+   "setId": "60222",
+   "area": 16
+  },
+  {
+   "id": "62212",
+   "kingdom": "mountain",
+   "order": 41,
+   "rarity": "epic",
+   "nameTh": "ค้อนปลุกตื่น",
+   "nameEn": "Awakening Hammer",
+   "element": "wind",
+   "mainStat": "ElementResistance",
+   "elementStat": "resist",
+   "curve": "4021",
+   "setId": "60222",
+   "area": 2
+  },
+  {
+   "id": "62305",
+   "kingdom": "mountain",
+   "order": 42,
+   "rarity": "epic",
+   "nameTh": "เกล็ดปลามังกร",
+   "nameEn": "Dunescale",
+   "element": "water",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60223",
+   "area": 12
+  },
+  {
+   "id": "62306",
+   "kingdom": "mountain",
+   "order": 43,
+   "rarity": "epic",
+   "nameTh": "เรือจำลองทะเลทราย",
+   "nameEn": "Sand Ship Model",
+   "element": "water",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60223",
+   "area": 17
+  },
+  {
+   "id": "62307",
+   "kingdom": "mountain",
+   "order": 44,
+   "rarity": "epic",
+   "nameTh": "เปลือกหอยกาบ",
+   "nameEn": "Shellhaven",
+   "element": "water",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60223",
+   "area": 4
+  },
+  {
+   "id": "62308",
+   "kingdom": "mountain",
+   "order": 45,
+   "rarity": "epic",
+   "nameTh": "หมวกแมงกะพรุน",
+   "nameEn": "Sage Jellyfish Helm",
+   "element": "water",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60223",
+   "area": 8
+  },
+  {
+   "id": "62401",
+   "kingdom": "mountain",
+   "order": 46,
+   "rarity": "epic",
+   "nameTh": "จอบขุดภูเขา",
+   "nameEn": "Quake Pick",
+   "element": "fire",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60224",
+   "area": 1
+  },
+  {
+   "id": "62402",
+   "kingdom": "mountain",
+   "order": 47,
+   "rarity": "epic",
+   "nameTh": "มงกุฎผลึกอัคคี",
+   "nameEn": "Pyrecrown",
+   "element": "fire",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60224",
+   "area": null
+  },
+  {
+   "id": "62403",
+   "kingdom": "mountain",
+   "order": 48,
+   "rarity": "epic",
+   "nameTh": "จักรล้อมอัคคี",
+   "nameEn": "Ignic Loop",
+   "element": "fire",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60224",
+   "area": 15
+  },
+  {
+   "id": "62404",
+   "kingdom": "mountain",
+   "order": 49,
+   "rarity": "epic",
+   "nameTh": "เลื่อยร้อนระอุ",
+   "nameEn": "Blade Saw",
+   "element": "fire",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60224",
+   "area": 5
+  },
+  {
+   "id": "62505",
+   "kingdom": "mountain",
+   "order": 50,
+   "rarity": "rare",
+   "nameTh": "ไฟฉายส่องหิน",
+   "nameEn": "Lunaglow Beacon",
+   "element": "light",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60240",
+   "area": 11
+  },
+  {
+   "id": "62506",
+   "kingdom": "mountain",
+   "order": 51,
+   "rarity": "rare",
+   "nameTh": "สร้อยวัวทอง",
+   "nameEn": "Golden Ox Necklace",
+   "element": "light",
+   "mainStat": "Defence",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60240",
+   "area": 7
+  },
+  {
+   "id": "62507",
+   "kingdom": "mountain",
+   "order": 52,
+   "rarity": "rare",
+   "nameTh": "พู่กันเรืองแสง",
+   "nameEn": "Starlight Quill",
+   "element": "light",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60240",
+   "area": 15
+  },
+  {
+   "id": "62508",
+   "kingdom": "mountain",
+   "order": 53,
+   "rarity": "rare",
+   "nameTh": "ลูกแก้วเรืองแสง",
+   "nameEn": "Radiant Orb",
+   "element": "light",
+   "mainStat": "Speed",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60240",
+   "area": 10
+  },
+  {
+   "id": "62609",
+   "kingdom": "mountain",
+   "order": 54,
+   "rarity": "rare",
+   "nameTh": "เครื่องเปิดทองดำ",
+   "nameEn": "Dark Gold Lockpick",
+   "element": "dark",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60241",
+   "area": null
+  },
+  {
+   "id": "62610",
+   "kingdom": "mountain",
+   "order": 55,
+   "rarity": "rare",
+   "nameTh": "เพชรเมกะ",
+   "nameEn": "Mecha Wraith Drill",
+   "element": "dark",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60241",
+   "area": 2
+  },
+  {
+   "id": "62611",
+   "kingdom": "mountain",
+   "order": 56,
+   "rarity": "rare",
+   "nameTh": "ล้อพลังเวท",
+   "nameEn": "Runic Wheel",
+   "element": "dark",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60241",
+   "area": 5
+  },
+  {
+   "id": "62612",
+   "kingdom": "mountain",
+   "order": 57,
+   "rarity": "rare",
+   "nameTh": "แขนรูปปั้นหิน",
+   "nameEn": "Golem's Broken Arm",
+   "element": "dark",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60241",
+   "area": 12
+  },
+  {
+   "id": "62701",
+   "kingdom": "mountain",
+   "order": 58,
+   "rarity": "rare",
+   "nameTh": "ใบไม้ลมมรสุม",
+   "nameEn": "Storm Leaf",
+   "element": "wind",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60242",
+   "area": 8
+  },
+  {
+   "id": "62702",
+   "kingdom": "mountain",
+   "order": 59,
+   "rarity": "rare",
+   "nameTh": "นาฬิกานักเดินทาง",
+   "nameEn": "Traveler's Timepiece",
+   "element": "wind",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60242",
+   "area": 16
+  },
+  {
+   "id": "62703",
+   "kingdom": "mountain",
+   "order": 60,
+   "rarity": "rare",
+   "nameTh": "มีดแกะสลักฟูมิ",
+   "nameEn": "Windemon Graver",
+   "element": "wind",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60242",
+   "area": 13
+  },
+  {
+   "id": "62704",
+   "kingdom": "mountain",
+   "order": 61,
+   "rarity": "rare",
+   "nameTh": "ปีกไล่ลม",
+   "nameEn": "Windchaser's Wings",
+   "element": "wind",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60242",
+   "area": null
+  },
+  {
+   "id": "62801",
+   "kingdom": "mountain",
+   "order": 62,
+   "rarity": "rare",
+   "nameTh": "กาน้ำมิธริล",
+   "nameEn": "Mithril Flask",
+   "element": "water",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60243",
+   "area": 9
+  },
+  {
+   "id": "62802",
+   "kingdom": "mountain",
+   "order": 63,
+   "rarity": "rare",
+   "nameTh": "กระดองปูเรียวกัง",
+   "nameEn": "Hot Spring Crab Shell",
+   "element": "water",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60243",
+   "area": 18
+  },
+  {
+   "id": "62803",
+   "kingdom": "mountain",
+   "order": 64,
+   "rarity": "rare",
+   "nameTh": "หอยสังข์คริสตัล",
+   "nameEn": "Crystal Spiral Conch",
+   "element": "water",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60243",
+   "area": 1
+  },
+  {
+   "id": "62804",
+   "kingdom": "mountain",
+   "order": 65,
+   "rarity": "rare",
+   "nameTh": "บัตรผ่านโอเอซิส",
+   "nameEn": "Oasis Pass",
+   "element": "water",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60243",
+   "area": 6
+  },
+  {
+   "id": "62905",
+   "kingdom": "mountain",
+   "order": 66,
+   "rarity": "rare",
+   "nameTh": "ภูเขาไฟระอุ",
+   "nameEn": "Searing Volcano",
+   "element": "fire",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60244",
+   "area": 14
+  },
+  {
+   "id": "62906",
+   "kingdom": "mountain",
+   "order": 67,
+   "rarity": "rare",
+   "nameTh": "กระสุนสงบนิ่ง",
+   "nameEn": "Silence Bullet",
+   "element": "fire",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60244",
+   "area": 4
+  },
+  {
+   "id": "62907",
+   "kingdom": "mountain",
+   "order": 68,
+   "rarity": "rare",
+   "nameTh": "ฟอสซิลโบราณ",
+   "nameEn": "Ancient Beast Fossil",
+   "element": "fire",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60244",
+   "area": 3
+  },
+  {
+   "id": "62908",
+   "kingdom": "mountain",
+   "order": 69,
+   "rarity": "rare",
+   "nameTh": "ฟันเฟืองพังทลาย",
+   "nameEn": "Shattered Gear",
+   "element": "fire",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60244",
+   "area": 17
+  },
+  {
+   "id": "61003",
+   "kingdom": "water",
+   "order": 0,
+   "rarity": "mythic",
+   "nameTh": "ตู้ทองคำโอมาโมริ",
+   "nameEn": "Divine Codex Vault",
+   "element": "light",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4033",
+   "setId": "60010",
+   "area": null
+  },
+  {
+   "id": "61004",
+   "kingdom": "water",
+   "order": 1,
+   "rarity": "mythic",
+   "nameTh": "คันฉ่องแห่งยาตะ",
+   "nameEn": "Yata Luminary Mirror",
+   "element": "light",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4033",
+   "setId": "60010",
+   "area": null
+  },
+  {
+   "id": "61101",
+   "kingdom": "water",
+   "order": 2,
+   "rarity": "mythic",
+   "nameTh": "เกราะส่งวิญญาณ",
+   "nameEn": "Soulkeeper's Armor",
+   "element": "dark",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4033",
+   "setId": "60011",
+   "area": null
+  },
+  {
+   "id": "61103",
+   "kingdom": "water",
+   "order": 3,
+   "rarity": "mythic",
+   "nameTh": "เคียวเขี้ยวนรก",
+   "nameEn": "Yomi Fang",
+   "element": "dark",
+   "mainStat": "MaxHp",
+   "elementStat": "damage",
+   "curve": "4033",
+   "setId": "60011",
+   "area": null
+  },
+  {
+   "id": "61201",
+   "kingdom": "water",
+   "order": 4,
+   "rarity": "mythic",
+   "nameTh": "ถุงวิเศษชินะสึฮิโกะ",
+   "nameEn": "Wind Pouch",
+   "element": "wind",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4033",
+   "setId": "60012",
+   "area": null
+  },
+  {
+   "id": "61204",
+   "kingdom": "water",
+   "order": 5,
+   "rarity": "mythic",
+   "nameTh": "อามาโนฮาบากิริ",
+   "nameEn": "Skywisp Blade",
+   "element": "wind",
+   "mainStat": "Speed",
+   "elementStat": "resist",
+   "curve": "4033",
+   "setId": "60012",
+   "area": null
+  },
+  {
+   "id": "61303",
+   "kingdom": "water",
+   "order": 6,
+   "rarity": "mythic",
+   "nameTh": "หัวใจมหาสมุทร",
+   "nameEn": "Maelstrom Core",
+   "element": "water",
+   "mainStat": "BlockAvoidPercent",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60013",
+   "area": null
+  },
+  {
+   "id": "61305",
+   "kingdom": "water",
+   "order": 7,
+   "rarity": "mythic",
+   "nameTh": "ยันต์เทพแห่งเต่า",
+   "nameEn": "Elder Tortoise Charm",
+   "element": "water",
+   "mainStat": "MaxHp",
+   "elementStat": "damage",
+   "curve": "4033",
+   "setId": "60013",
+   "area": null
+  },
+  {
+   "id": "61401",
+   "kingdom": "water",
+   "order": 8,
+   "rarity": "mythic",
+   "nameTh": "ดาบระอุเจ็ดแฉก",
+   "nameEn": "Sunblade",
+   "element": "fire",
+   "mainStat": "BaseAttackPercent",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60014",
+   "area": null
+  },
+  {
+   "id": "61404",
+   "kingdom": "water",
+   "order": 9,
+   "rarity": "mythic",
+   "nameTh": "ตราเวียนว่ายตายเกิด",
+   "nameEn": "Pyrocycle Sigil",
+   "element": "fire",
+   "mainStat": "BaseSpeedPercent",
+   "elementStat": "damage",
+   "curve": "4023",
+   "setId": "60014",
+   "area": null
+  },
+  {
+   "id": "61505",
+   "kingdom": "water",
+   "order": 10,
+   "rarity": "legendary",
+   "nameTh": "วิญญาณแค้น",
+   "nameEn": "Thunder Wraith",
+   "element": "light",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60300",
+   "area": 7
+  },
+  {
+   "id": "61506",
+   "kingdom": "water",
+   "order": 11,
+   "rarity": "legendary",
+   "nameTh": "กระดิ่งมายาเวหา",
+   "nameEn": "Celestial Chime",
+   "element": "light",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60300",
+   "area": 9
+  },
+  {
+   "id": "61507",
+   "kingdom": "water",
+   "order": 12,
+   "rarity": "legendary",
+   "nameTh": "กล่องเพลงมายา",
+   "nameEn": "Mirage Musicbox",
+   "element": "light",
+   "mainStat": "EffectRate",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60300",
+   "area": null
+  },
+  {
+   "id": "61508",
+   "kingdom": "water",
+   "order": 13,
+   "rarity": "legendary",
+   "nameTh": "หินจูงวิญญาณ",
+   "nameEn": "Dawnstone Beacon",
+   "element": "light",
+   "mainStat": "EffectDodge",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60300",
+   "area": 6
+  },
+  {
+   "id": "61609",
+   "kingdom": "water",
+   "order": 14,
+   "rarity": "legendary",
+   "nameTh": "ม้วนภาพร้อยมาร",
+   "nameEn": "Demon Scroll",
+   "element": "dark",
+   "mainStat": "KongFuMaster",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60301",
+   "area": 3
+  },
+  {
+   "id": "61610",
+   "kingdom": "water",
+   "order": 15,
+   "rarity": "legendary",
+   "nameTh": "ฮิกังบานะยมโลก",
+   "nameEn": "Netherbloom",
+   "element": "dark",
+   "mainStat": "EffectDodge",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60301",
+   "area": 5
+  },
+  {
+   "id": "61611",
+   "kingdom": "water",
+   "order": 16,
+   "rarity": "legendary",
+   "nameTh": "แก้วเหวลี้ลับ",
+   "nameEn": "Abyssal Obsidian",
+   "element": "dark",
+   "mainStat": "BaseAttackPercent",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60301",
+   "area": 14
+  },
+  {
+   "id": "61612",
+   "kingdom": "water",
+   "order": 17,
+   "rarity": "legendary",
+   "nameTh": "ธงเงาอับแสง",
+   "nameEn": "Shadow Banner",
+   "element": "dark",
+   "mainStat": "BaseDefencePercent",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60301",
+   "area": 11
+  },
+  {
+   "id": "61701",
+   "kingdom": "water",
+   "order": 18,
+   "rarity": "legendary",
+   "nameTh": "ลูกศรดับมาร",
+   "nameEn": "Banebreaker Arrow",
+   "element": "wind",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4032",
+   "setId": "60302",
+   "area": 8
+  },
+  {
+   "id": "61702",
+   "kingdom": "water",
+   "order": 19,
+   "rarity": "legendary",
+   "nameTh": "บูมเมอแรงฟูมะ",
+   "nameEn": "Cyclone Shuriken",
+   "element": "wind",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4032",
+   "setId": "60302",
+   "area": 2
+  },
+  {
+   "id": "61703",
+   "kingdom": "water",
+   "order": 20,
+   "rarity": "legendary",
+   "nameTh": "สนับมือวิหค",
+   "nameEn": "Skyhawk Gauntlet",
+   "element": "wind",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4032",
+   "setId": "60302",
+   "area": 16
+  },
+  {
+   "id": "61704",
+   "kingdom": "water",
+   "order": 21,
+   "rarity": "legendary",
+   "nameTh": "พัดขนนกอาชาสวรรค์",
+   "nameEn": "Tengu's Feather Fan",
+   "element": "wind",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4032",
+   "setId": "60302",
+   "area": null
+  },
+  {
+   "id": "61809",
+   "kingdom": "water",
+   "order": 22,
+   "rarity": "legendary",
+   "nameTh": "ดาบคาร์ปน้ำตก",
+   "nameEn": "Cascade Kingblade",
+   "element": "water",
+   "mainStat": "BaseAttackPercent",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60303",
+   "area": 1
+  },
+  {
+   "id": "61810",
+   "kingdom": "water",
+   "order": 23,
+   "rarity": "legendary",
+   "nameTh": "คทาชนะวารี",
+   "nameEn": "Aqua Scepter",
+   "element": "water",
+   "mainStat": "BaseDefencePercent",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60303",
+   "area": 17
+  },
+  {
+   "id": "61811",
+   "kingdom": "water",
+   "order": 24,
+   "rarity": "legendary",
+   "nameTh": "ฮาโอริเซียน",
+   "nameEn": "Celestial Haori",
+   "element": "water",
+   "mainStat": "BaseMaxHpPercent",
+   "elementStat": "resist",
+   "curve": "4022",
+   "setId": "60303",
+   "area": 10
+  },
+  {
+   "id": "61812",
+   "kingdom": "water",
+   "order": 25,
+   "rarity": "legendary",
+   "nameTh": "น้ำศักดิ์สิทธิ์",
+   "nameEn": "Kami's Elixir",
+   "element": "water",
+   "mainStat": "BaseSpeedPercent",
+   "elementStat": "damage",
+   "curve": "4022",
+   "setId": "60303",
+   "area": 4
+  },
+  {
+   "id": "61901",
+   "kingdom": "water",
+   "order": 26,
+   "rarity": "legendary",
+   "nameTh": "อาเกตเลือด",
+   "nameEn": "Crimson Agate",
+   "element": "fire",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4032",
+   "setId": "60304",
+   "area": 12
+  },
+  {
+   "id": "61902",
+   "kingdom": "water",
+   "order": 27,
+   "rarity": "legendary",
+   "nameTh": "เกล็ดเผาไหม้",
+   "nameEn": "Scorching Scales",
+   "element": "fire",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4032",
+   "setId": "60304",
+   "area": 15
+  },
+  {
+   "id": "61903",
+   "kingdom": "water",
+   "order": 28,
+   "rarity": "legendary",
+   "nameTh": "หอกชิซูงาตาเกะ",
+   "nameEn": "Flame Spear",
+   "element": "fire",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4032",
+   "setId": "60304",
+   "area": 13
+  },
+  {
+   "id": "61904",
+   "kingdom": "water",
+   "order": 29,
+   "rarity": "legendary",
+   "nameTh": "ปืนไฟทหารม้าแดง",
+   "nameEn": "Scarlet Cannon",
+   "element": "fire",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4032",
+   "setId": "60304",
+   "area": 18
+  },
+  {
+   "id": "62001",
+   "kingdom": "water",
+   "order": 30,
+   "rarity": "epic",
+   "nameTh": "กระบอกไม้ตาอินทรี",
+   "nameEn": "Hawkeye Spyglass",
+   "element": "light",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60320",
+   "area": 1
+  },
+  {
+   "id": "62002",
+   "kingdom": "water",
+   "order": 31,
+   "rarity": "epic",
+   "nameTh": "ดารุมะ",
+   "nameEn": "Daruma's Balance",
+   "element": "light",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60320",
+   "area": 4
+  },
+  {
+   "id": "62003",
+   "kingdom": "water",
+   "order": 32,
+   "rarity": "epic",
+   "nameTh": "ลัญจกรไรโค",
+   "nameEn": "Thunderbolt Sigil",
+   "element": "light",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60320",
+   "area": 18
+  },
+  {
+   "id": "62004",
+   "kingdom": "water",
+   "order": 33,
+   "rarity": "epic",
+   "nameTh": "ทองคำวิญญาณ",
+   "nameEn": "Spiritforge Alloy",
+   "element": "light",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60320",
+   "area": 12
+  },
+  {
+   "id": "62105",
+   "kingdom": "water",
+   "order": 34,
+   "rarity": "epic",
+   "nameTh": "บันทึกเรื่องพิสดาร",
+   "nameEn": "Tome of Oddities",
+   "element": "dark",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60321",
+   "area": 2
+  },
+  {
+   "id": "62106",
+   "kingdom": "water",
+   "order": 35,
+   "rarity": "epic",
+   "nameTh": "หินร่ำไห้",
+   "nameEn": "Soulwail Stone",
+   "element": "dark",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60321",
+   "area": 6
+  },
+  {
+   "id": "62107",
+   "kingdom": "water",
+   "order": 36,
+   "rarity": "epic",
+   "nameTh": "หน้ากากปัญญา",
+   "nameEn": "Oni Mask",
+   "element": "dark",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60321",
+   "area": 16
+  },
+  {
+   "id": "62108",
+   "kingdom": "water",
+   "order": 37,
+   "rarity": "epic",
+   "nameTh": "ผ้าปูที่นอนราตรี",
+   "nameEn": "Moonlit Hat",
+   "element": "dark",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60321",
+   "area": 15
+  },
+  {
+   "id": "62205",
+   "kingdom": "water",
+   "order": 38,
+   "rarity": "epic",
+   "nameTh": "ธนูอะซึซะ",
+   "nameEn": "Ritual Catalpa Bow",
+   "element": "wind",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60322",
+   "area": 5
+  },
+  {
+   "id": "62206",
+   "kingdom": "water",
+   "order": 39,
+   "rarity": "epic",
+   "nameTh": "ดาวกระจายลมแรง",
+   "nameEn": "Gale Shuriken",
+   "element": "wind",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60322",
+   "area": 13
+  },
+  {
+   "id": "62207",
+   "kingdom": "water",
+   "order": 40,
+   "rarity": "epic",
+   "nameTh": "เกี๊ยะไม้รับสายลม",
+   "nameEn": "Windwalker's Geta",
+   "element": "wind",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60322",
+   "area": 10
+  },
+  {
+   "id": "62208",
+   "kingdom": "water",
+   "order": 41,
+   "rarity": "epic",
+   "nameTh": "ยันต์ควบคุมธนู",
+   "nameEn": "Arrow Talisman",
+   "element": "wind",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60322",
+   "area": null
+  },
+  {
+   "id": "62301",
+   "kingdom": "water",
+   "order": 42,
+   "rarity": "epic",
+   "nameTh": "เปลือกหอยพันธนาการ",
+   "nameEn": "Memory Shell",
+   "element": "water",
+   "mainStat": "MaxHp",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60323",
+   "area": 11
+  },
+  {
+   "id": "62302",
+   "kingdom": "water",
+   "order": 43,
+   "rarity": "epic",
+   "nameTh": "กายะคุโยเกะ",
+   "nameEn": "Hexbane Urn",
+   "element": "water",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60323",
+   "area": 17
+  },
+  {
+   "id": "62303",
+   "kingdom": "water",
+   "order": 44,
+   "rarity": "epic",
+   "nameTh": "ร่มสึคุโมะ",
+   "nameEn": "Tsukumogami Umbrella",
+   "element": "water",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4031",
+   "setId": "60323",
+   "area": null
+  },
+  {
+   "id": "62304",
+   "kingdom": "water",
+   "order": 45,
+   "rarity": "epic",
+   "nameTh": "แมงมุมน้ำ",
+   "nameEn": "Water Strider",
+   "element": "water",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4031",
+   "setId": "60323",
+   "area": 7
+  },
+  {
+   "id": "62409",
+   "kingdom": "water",
+   "order": 46,
+   "rarity": "epic",
+   "nameTh": "หน้ากากฮิอตโตโกะ",
+   "nameEn": "Flameman's Mask",
+   "element": "fire",
+   "mainStat": "DmgAddPercent",
+   "elementStat": "damage",
+   "curve": "4021",
+   "setId": "60324",
+   "area": 3
+  },
+  {
+   "id": "62410",
+   "kingdom": "water",
+   "order": 47,
+   "rarity": "epic",
+   "nameTh": "โคมไฟทมิฬ",
+   "nameEn": "Ghostfire Lantern",
+   "element": "fire",
+   "mainStat": "DmgReducePercent",
+   "elementStat": "resist",
+   "curve": "4021",
+   "setId": "60324",
+   "area": 9
+  },
+  {
+   "id": "62411",
+   "kingdom": "water",
+   "order": 48,
+   "rarity": "epic",
+   "nameTh": "โอมาโมริลายอัคคี",
+   "nameEn": "Flame Crest Charm",
+   "element": "fire",
+   "mainStat": "EffectRate",
+   "elementStat": "damage",
+   "curve": "4021",
+   "setId": "60324",
+   "area": 14
+  },
+  {
+   "id": "62412",
+   "kingdom": "water",
+   "order": 49,
+   "rarity": "epic",
+   "nameTh": "แสงเทียน",
+   "nameEn": "Triad Flame",
+   "element": "fire",
+   "mainStat": "EffectDodge",
+   "elementStat": "resist",
+   "curve": "4021",
+   "setId": "60324",
+   "area": 8
+  },
+  {
+   "id": "62501",
+   "kingdom": "water",
+   "order": 50,
+   "rarity": "rare",
+   "nameTh": "กระปุกออมสิน",
+   "nameEn": "Wealth Hoard",
+   "element": "light",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60340",
+   "area": 15
+  },
+  {
+   "id": "62502",
+   "kingdom": "water",
+   "order": 51,
+   "rarity": "rare",
+   "nameTh": "หุ่นกระดาษไล่ผี",
+   "nameEn": "Paper Puppet",
+   "element": "light",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60340",
+   "area": 11
+  },
+  {
+   "id": "62503",
+   "kingdom": "water",
+   "order": 52,
+   "rarity": "rare",
+   "nameTh": "กลองแฟนคลับ",
+   "nameEn": "Master's Drum",
+   "element": "light",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60340",
+   "area": 14
+  },
+  {
+   "id": "62504",
+   "kingdom": "water",
+   "order": 53,
+   "rarity": "rare",
+   "nameTh": "หินราตรีส่องแสง",
+   "nameEn": "Lunaglow Stone",
+   "element": "light",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60340",
+   "area": 9
+  },
+  {
+   "id": "62601",
+   "kingdom": "water",
+   "order": 54,
+   "rarity": "rare",
+   "nameTh": "หน้ากากโนห์งากุ",
+   "nameEn": "Noh Mask",
+   "element": "dark",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60341",
+   "area": 17
+  },
+  {
+   "id": "62602",
+   "kingdom": "water",
+   "order": 55,
+   "rarity": "rare",
+   "nameTh": "ขนอีกาอัครสาวก",
+   "nameEn": "Raven Feather",
+   "element": "dark",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60341",
+   "area": 10
+  },
+  {
+   "id": "62603",
+   "kingdom": "water",
+   "order": 56,
+   "rarity": "rare",
+   "nameTh": "เคียวขึ้นสนิม",
+   "nameEn": "Rusted Chainblade",
+   "element": "dark",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60341",
+   "area": 5
+  },
+  {
+   "id": "62604",
+   "kingdom": "water",
+   "order": 57,
+   "rarity": "rare",
+   "nameTh": "ยันต์ร้อยเท้า",
+   "nameEn": "Centipede Charm",
+   "element": "dark",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60341",
+   "area": null
+  },
+  {
+   "id": "62709",
+   "kingdom": "water",
+   "order": 58,
+   "rarity": "rare",
+   "nameTh": "คูไนกระพริบ",
+   "nameEn": "Flashing Kunai",
+   "element": "wind",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60342",
+   "area": 6
+  },
+  {
+   "id": "62710",
+   "kingdom": "water",
+   "order": 59,
+   "rarity": "rare",
+   "nameTh": "ผ้าฟุโรชิกิ",
+   "nameEn": "Bathhouse Cloth",
+   "element": "wind",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60342",
+   "area": 18
+  },
+  {
+   "id": "62711",
+   "kingdom": "water",
+   "order": 60,
+   "rarity": "rare",
+   "nameTh": "กังหันลมกระดาษ",
+   "nameEn": "Pinwheel",
+   "element": "wind",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60342",
+   "area": 7
+  },
+  {
+   "id": "62712",
+   "kingdom": "water",
+   "order": 61,
+   "rarity": "rare",
+   "nameTh": "แมลงปอไม้ไผ่",
+   "nameEn": "Bamboo Dragonfly",
+   "element": "wind",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60342",
+   "area": 3
+  },
+  {
+   "id": "62805",
+   "kingdom": "water",
+   "order": 62,
+   "rarity": "rare",
+   "nameTh": "ถุงเงินสายน้ำ",
+   "nameEn": "Aqua Purse",
+   "element": "water",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60343",
+   "area": 13
+  },
+  {
+   "id": "62806",
+   "kingdom": "water",
+   "order": 63,
+   "rarity": "rare",
+   "nameTh": "กวางสะดุ้งสายน้ำ",
+   "nameEn": "Shishi Odoshi",
+   "element": "water",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60343",
+   "area": 1
+  },
+  {
+   "id": "62807",
+   "kingdom": "water",
+   "order": 64,
+   "rarity": "rare",
+   "nameTh": "ลูกบอลแพรปัก",
+   "nameEn": "Embroidered Ball",
+   "element": "water",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60343",
+   "area": 16
+  },
+  {
+   "id": "62808",
+   "kingdom": "water",
+   "order": 65,
+   "rarity": "rare",
+   "nameTh": "หินลับมีด",
+   "nameEn": "Whetstone",
+   "element": "water",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60343",
+   "area": 4
+  },
+  {
+   "id": "62909",
+   "kingdom": "water",
+   "order": 66,
+   "rarity": "rare",
+   "nameTh": "ยันต์ไฟระเบิด",
+   "nameEn": "Explosive Charm",
+   "element": "fire",
+   "mainStat": "Attack",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60344",
+   "area": 8
+  },
+  {
+   "id": "62910",
+   "kingdom": "water",
+   "order": 67,
+   "rarity": "rare",
+   "nameTh": "พัดสะเก็ดไฟ",
+   "nameEn": "Firework Fan",
+   "element": "fire",
+   "mainStat": "Defence",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60344",
+   "area": null
+  },
+  {
+   "id": "62911",
+   "kingdom": "water",
+   "order": 68,
+   "rarity": "rare",
+   "nameTh": "กระบอกพลุ",
+   "nameEn": "Firework Tube",
+   "element": "fire",
+   "mainStat": "MaxHp",
+   "elementStat": "resist",
+   "curve": "4020",
+   "setId": "60344",
+   "area": 2
+  },
+  {
+   "id": "62912",
+   "kingdom": "water",
+   "order": 69,
+   "rarity": "rare",
+   "nameTh": "หินจุดไฟ",
+   "nameEn": "Flint Stone",
+   "element": "fire",
+   "mainStat": "Speed",
+   "elementStat": "damage",
+   "curve": "4020",
+   "setId": "60344",
+   "area": 12
+  }
+ ],
+ "sets": {
+  "60000": {
+   "id": "60000",
+   "name": "Elysian Radiance",
+   "members": [
+    "61001",
+    "61002",
+    "61005",
+    "61007"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "CritRatePercent",
+     "value": 1.2
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.7
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.8
+    }
+   ],
+   "externalNames": []
+  },
+  "60001": {
+   "id": "60001",
+   "name": "Eternal Darkness",
+   "members": [
+    "61102",
+    "61104",
+    "61107",
+    "61108"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "CritAvoidPercent",
+     "value": 1.2
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.7
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.8
+    }
+   ],
+   "externalNames": []
+  },
+  "60002": {
+   "id": "60002",
+   "name": "Wind of Unchained Horizons",
+   "members": [
+    "61202",
+    "61203",
+    "61205",
+    "61206"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BlockPercent",
+     "value": 1.2
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.7
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.8
+    }
+   ],
+   "externalNames": []
+  },
+  "60003": {
+   "id": "60003",
+   "name": "Spring of Life's Flux",
+   "members": [
+    "61301",
+    "61302",
+    "61304",
+    "61308"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BlockPercent",
+     "value": 1.2
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.7
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.8
+    }
+   ],
+   "externalNames": []
+  },
+  "60004": {
+   "id": "60004",
+   "name": "Pyre of Dooming World",
+   "members": [
+    "61402",
+    "61403",
+    "61405",
+    "61408"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BlockAvoidPercent",
+     "value": 1.2
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.7
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.8
+    }
+   ],
+   "externalNames": []
+  },
+  "60010": {
+   "id": "60010",
+   "name": "Omnipresent Light",
+   "members": [
+    "61003",
+    "61004",
+    "61006",
+    "61008"
+   ],
+   "externalMembers": [
+    "61006",
+    "61008"
+   ],
+   "bonuses": [
+    {
+     "stat": "CritRatePercent",
+     "value": 1.2
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.7
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.8
+    }
+   ],
+   "externalNames": [
+    "Celestial Trigram Array",
+    "Arcane Pagoda"
+   ]
+  },
+  "60011": {
+   "id": "60011",
+   "name": "Endless Cycle",
+   "members": [
+    "61101",
+    "61103",
+    "61105",
+    "61106"
+   ],
+   "externalMembers": [
+    "61105",
+    "61106"
+   ],
+   "bonuses": [
+    {
+     "stat": "CritAvoidPercent",
+     "value": 1.2
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.7
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.8
+    }
+   ],
+   "externalNames": [
+    "Astrolabe Cosmos",
+    "Fiend Stone"
+   ]
+  },
+  "60012": {
+   "id": "60012",
+   "name": "Zephyr Ascendant",
+   "members": [
+    "61201",
+    "61204",
+    "61207",
+    "61208"
+   ],
+   "externalMembers": [
+    "61207",
+    "61208"
+   ],
+   "bonuses": [
+    {
+     "stat": "BlockPercent",
+     "value": 1.2
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.7
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.8
+    }
+   ],
+   "externalNames": [
+    "Wildfront Carillon",
+    "Zephyr's Chalice"
+   ]
+  },
+  "60013": {
+   "id": "60013",
+   "name": "Solaris Tide",
+   "members": [
+    "61303",
+    "61305",
+    "61306",
+    "61307"
+   ],
+   "externalMembers": [
+    "61306",
+    "61307"
+   ],
+   "bonuses": [
+    {
+     "stat": "BlockAvoidPercent",
+     "value": 1.2
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.7
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.8
+    }
+   ],
+   "externalNames": [
+    "Oceanbinder's Seal",
+    "Land's Tapestry"
+   ]
+  },
+  "60014": {
+   "id": "60014",
+   "name": "Cosmic Forge",
+   "members": [
+    "61401",
+    "61404",
+    "61406",
+    "61407"
+   ],
+   "externalMembers": [
+    "61406",
+    "61407"
+   ],
+   "bonuses": [
+    {
+     "stat": "BlockAvoidPercent",
+     "value": 1.2
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.7
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.8
+    }
+   ],
+   "externalNames": [
+    "Trinity Crucible",
+    "Loong Flame Aegis"
+   ]
+  },
+  "60100": {
+   "id": "60100",
+   "name": "Supreme Dominion",
+   "members": [
+    "61513",
+    "61514",
+    "61515",
+    "61516"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "CritAvoidPercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60101": {
+   "id": "60101",
+   "name": "Requiem of Endless Night",
+   "members": [
+    "61601",
+    "61602",
+    "61603",
+    "61604"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseDefencePercent",
+     "value": 2.0
+    },
+    {
+     "stat": "BlockPercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60102": {
+   "id": "60102",
+   "name": "Ode to Zephyr",
+   "members": [
+    "61713",
+    "61714",
+    "61715",
+    "61716"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "CritAvoidPercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60103": {
+   "id": "60103",
+   "name": "Idle Afternoon",
+   "members": [
+    "61801",
+    "61802",
+    "61803",
+    "61804"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseDefencePercent",
+     "value": 2.0
+    },
+    {
+     "stat": "BlockPercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60104": {
+   "id": "60104",
+   "name": "Ember Waltz",
+   "members": [
+    "61905",
+    "61906",
+    "61907",
+    "61908"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.4
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60120": {
+   "id": "60120",
+   "name": "Fleeting Memories",
+   "members": [
+    "62005",
+    "62006",
+    "62007",
+    "62008"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60121": {
+   "id": "60121",
+   "name": "Nocturne's Cadence",
+   "members": [
+    "62113",
+    "62114",
+    "62115",
+    "62116"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60122": {
+   "id": "60122",
+   "name": "Predator or Prey",
+   "members": [
+    "62201",
+    "62202",
+    "62203",
+    "62204"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60123": {
+   "id": "60123",
+   "name": "Pristine Waters",
+   "members": [
+    "62309",
+    "62310",
+    "62311",
+    "62312"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60124": {
+   "id": "60124",
+   "name": "Fiery Heartbeat",
+   "members": [
+    "62405",
+    "62406",
+    "62407",
+    "62408"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "CureAddPercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60140": {
+   "id": "60140",
+   "name": "To the Light",
+   "members": [
+    "62513",
+    "62514",
+    "62515",
+    "62516"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60141": {
+   "id": "60141",
+   "name": "Legend of the Goblin Sages",
+   "members": [
+    "62605",
+    "62606",
+    "62607",
+    "62608"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60142": {
+   "id": "60142",
+   "name": "Guarding Winds",
+   "members": [
+    "62705",
+    "62706",
+    "62707",
+    "62708"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60143": {
+   "id": "60143",
+   "name": "Crystal Ripples",
+   "members": [
+    "62809",
+    "62810",
+    "62811",
+    "62812"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60144": {
+   "id": "60144",
+   "name": "Searing Marks",
+   "members": [
+    "62901",
+    "62902",
+    "62903",
+    "62904"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60200": {
+   "id": "60200",
+   "name": "Solar Embrace",
+   "members": [
+    "61501",
+    "61502",
+    "61503",
+    "61504"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "CritRatePercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60201": {
+   "id": "60201",
+   "name": "Arcane Supremacy",
+   "members": [
+    "61605",
+    "61606",
+    "61607",
+    "61608"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "BlockAvoidPercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60202": {
+   "id": "60202",
+   "name": "I Am the Storm",
+   "members": [
+    "61705",
+    "61706",
+    "61707",
+    "61708"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "CritRatePercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60203": {
+   "id": "60203",
+   "name": "Reflection in Waters",
+   "members": [
+    "61805",
+    "61806",
+    "61807",
+    "61808"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "BlockAvoidPercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60204": {
+   "id": "60204",
+   "name": "Volcanic Fury",
+   "members": [
+    "61913",
+    "61914",
+    "61915",
+    "61916"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.4
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60220": {
+   "id": "60220",
+   "name": "Fractured Luminary",
+   "members": [
+    "62013",
+    "62014",
+    "62015",
+    "62016"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60221": {
+   "id": "60221",
+   "name": "Unveiled Mystery",
+   "members": [
+    "62101",
+    "62102",
+    "62103",
+    "62104"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.5
+    },
+    {
+     "stat": "CureAddPercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60222": {
+   "id": "60222",
+   "name": "Howling Gale",
+   "members": [
+    "62209",
+    "62210",
+    "62211",
+    "62212"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "CureAddPercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60223": {
+   "id": "60223",
+   "name": "Dune Sail",
+   "members": [
+    "62305",
+    "62306",
+    "62307",
+    "62308"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.5
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60224": {
+   "id": "60224",
+   "name": "Faint Ember Glow",
+   "members": [
+    "62401",
+    "62402",
+    "62403",
+    "62404"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "CureAddPercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60240": {
+   "id": "60240",
+   "name": "Flicker Blink",
+   "members": [
+    "62505",
+    "62506",
+    "62507",
+    "62508"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60241": {
+   "id": "60241",
+   "name": "Flames of Discord",
+   "members": [
+    "62609",
+    "62610",
+    "62611",
+    "62612"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60242": {
+   "id": "60242",
+   "name": "Yearning for Freedom",
+   "members": [
+    "62701",
+    "62702",
+    "62703",
+    "62704"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60243": {
+   "id": "60243",
+   "name": "Invisible Flows",
+   "members": [
+    "62801",
+    "62802",
+    "62803",
+    "62804"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60244": {
+   "id": "60244",
+   "name": "Fire in Heart",
+   "members": [
+    "62905",
+    "62906",
+    "62907",
+    "62908"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60300": {
+   "id": "60300",
+   "name": "Raijin's Light",
+   "members": [
+    "61505",
+    "61506",
+    "61507",
+    "61508"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "CritRatePercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60301": {
+   "id": "60301",
+   "name": "Hyakki Yagyo",
+   "members": [
+    "61609",
+    "61610",
+    "61611",
+    "61612"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "BlockAvoidPercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60302": {
+   "id": "60302",
+   "name": "Crescent Breeze",
+   "members": [
+    "61701",
+    "61702",
+    "61703",
+    "61704"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseDefencePercent",
+     "value": 2.0
+    },
+    {
+     "stat": "BlockPercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60303": {
+   "id": "60303",
+   "name": "Surging Dust",
+   "members": [
+    "61809",
+    "61810",
+    "61811",
+    "61812"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "CritAvoidPercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60304": {
+   "id": "60304",
+   "name": "Lotus Flame",
+   "members": [
+    "61901",
+    "61902",
+    "61903",
+    "61904"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 2.0
+    },
+    {
+     "stat": "CritRatePercent",
+     "value": 0.8
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60320": {
+   "id": "60320",
+   "name": "Mind's Eye",
+   "members": [
+    "62001",
+    "62002",
+    "62003",
+    "62004"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60321": {
+   "id": "60321",
+   "name": "Enigma",
+   "members": [
+    "62105",
+    "62106",
+    "62107",
+    "62108"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60322": {
+   "id": "60322",
+   "name": "Whirling Leaves",
+   "members": [
+    "62205",
+    "62206",
+    "62207",
+    "62208"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.5
+    },
+    {
+     "stat": "CureAddPercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60323": {
+   "id": "60323",
+   "name": "Golden Surge",
+   "members": [
+    "62301",
+    "62302",
+    "62303",
+    "62304"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "DmgReducePercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60324": {
+   "id": "60324",
+   "name": "Realm of Shiranui",
+   "members": [
+    "62409",
+    "62410",
+    "62411",
+    "62412"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.5
+    },
+    {
+     "stat": "DmgAddPercent",
+     "value": 0.3
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 2.0
+    }
+   ],
+   "externalNames": []
+  },
+  "60340": {
+   "id": "60340",
+   "name": "Komorebi Glade",
+   "members": [
+    "62501",
+    "62502",
+    "62503",
+    "62504"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60341": {
+   "id": "60341",
+   "name": "Echoing Vale",
+   "members": [
+    "62601",
+    "62602",
+    "62603",
+    "62604"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60342": {
+   "id": "60342",
+   "name": "Galefeather",
+   "members": [
+    "62709",
+    "62710",
+    "62711",
+    "62712"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60343": {
+   "id": "60343",
+   "name": "Cicada's Summer Rain",
+   "members": [
+    "62805",
+    "62806",
+    "62807",
+    "62808"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseSpeedPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  },
+  "60344": {
+   "id": "60344",
+   "name": "Hanabi Festival",
+   "members": [
+    "62909",
+    "62910",
+    "62911",
+    "62912"
+   ],
+   "externalMembers": [],
+   "bonuses": [
+    {
+     "stat": "BaseMaxHpPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseAttackPercent",
+     "value": 1.0
+    },
+    {
+     "stat": "BaseDefencePercent",
+     "value": 1.5
+    }
+   ],
+   "externalNames": []
+  }
+ },
+ "attackCurves": {
+  "4020": {
+   "1": 12,
+   "2": 21,
+   "3": 32,
+   "4": 41,
+   "5": 67,
+   "6": 94,
+   "7": 123,
+   "8": 195,
+   "9": 249,
+   "10": 337,
+   "11": 489,
+   "12": 671,
+   "13": 841,
+   "14": 1191,
+   "15": 1473,
+   "16": 1950,
+   "17": 2507,
+   "18": 3159,
+   "19": 4089,
+   "20": 5350,
+   "21": 6817,
+   "22": 8719,
+   "23": 11223,
+   "24": 14157,
+   "25": 17939,
+   "26": 25658,
+   "27": 30280,
+   "28": 35652
+  },
+  "4021": {
+   "1": 23,
+   "2": 41,
+   "3": 63,
+   "4": 81,
+   "5": 134,
+   "6": 187,
+   "7": 246,
+   "8": 389,
+   "9": 498,
+   "10": 675,
+   "11": 979,
+   "12": 1341,
+   "13": 1683,
+   "14": 2382,
+   "15": 2946,
+   "16": 3901,
+   "17": 5014,
+   "18": 6319,
+   "19": 8178,
+   "20": 10701,
+   "21": 13635,
+   "22": 17439,
+   "23": 22447,
+   "24": 28314,
+   "25": 35879,
+   "26": 51316,
+   "27": 60561,
+   "28": 71304
+  },
+  "4022": {
+   "1": 35,
+   "2": 62,
+   "3": 95,
+   "4": 122,
+   "5": 201,
+   "6": 281,
+   "7": 368,
+   "8": 584,
+   "9": 748,
+   "10": 1012,
+   "11": 1468,
+   "12": 2012,
+   "13": 2524,
+   "14": 3572,
+   "15": 4419,
+   "16": 5851,
+   "17": 7521,
+   "18": 9478,
+   "19": 12267,
+   "20": 16052,
+   "21": 20452,
+   "22": 26159,
+   "23": 33671,
+   "24": 42471,
+   "25": 53818,
+   "26": 76974,
+   "27": 90841,
+   "28": 106956
+  },
+  "4023": {
+   "1": 58,
+   "2": 103,
+   "3": 158,
+   "4": 204,
+   "5": 336,
+   "6": 468,
+   "7": 614,
+   "8": 973,
+   "9": 1246,
+   "10": 1687,
+   "11": 2447,
+   "12": 3353,
+   "13": 4207,
+   "14": 5954,
+   "15": 7365,
+   "16": 9751,
+   "17": 12536,
+   "18": 15798,
+   "19": 20445,
+   "20": 26754,
+   "21": 34087,
+   "22": 43598,
+   "23": 56119,
+   "24": 70786,
+   "25": 89697,
+   "26": 128290,
+   "27": 151402,
+   "28": 178261
+  },
+  "4031": {
+   "1": 25,
+   "2": 45,
+   "3": 69,
+   "4": 89,
+   "5": 147,
+   "6": 206,
+   "7": 271,
+   "8": 428,
+   "9": 548,
+   "10": 743,
+   "11": 1077,
+   "12": 1475,
+   "13": 1851,
+   "14": 2620,
+   "15": 3241,
+   "16": 4291,
+   "17": 5265,
+   "18": 6635,
+   "19": 8587,
+   "20": 11236,
+   "21": 14316,
+   "22": 18311,
+   "23": 23569,
+   "24": 29730,
+   "25": 37672,
+   "26": 53881,
+   "27": 63589,
+   "28": 74869
+  },
+  "4032": {
+   "1": 39,
+   "2": 68,
+   "3": 105,
+   "4": 134,
+   "5": 221,
+   "6": 309,
+   "7": 405,
+   "8": 642,
+   "9": 823,
+   "10": 1113,
+   "11": 1615,
+   "12": 2213,
+   "13": 2776,
+   "14": 3929,
+   "15": 4861,
+   "16": 6436,
+   "17": 7897,
+   "18": 9952,
+   "19": 12880,
+   "20": 16855,
+   "21": 21475,
+   "22": 27467,
+   "23": 35354,
+   "24": 44595,
+   "25": 56509,
+   "26": 80822,
+   "27": 95383,
+   "28": 112304
+  },
+  "4033": {
+   "1": 64,
+   "2": 113,
+   "3": 174,
+   "4": 224,
+   "5": 370,
+   "6": 515,
+   "7": 675,
+   "8": 1070,
+   "9": 1371,
+   "10": 1856,
+   "11": 2692,
+   "12": 3688,
+   "13": 4628,
+   "14": 6549,
+   "15": 8102,
+   "16": 10726,
+   "17": 13163,
+   "18": 16587,
+   "19": 21467,
+   "20": 28092,
+   "21": 35792,
+   "22": 45778,
+   "23": 58924,
+   "24": 74325,
+   "25": 94182,
+   "26": 134704,
+   "27": 158972,
+   "28": 187174
+  }
+ }
+}
