@@ -207,6 +207,59 @@ export const starsFor = (season: SeasonConfig, score: number): number =>
 export const nextMilestone = (season: SeasonConfig, stars: number): number | null =>
   season.milestones.find((m) => m > stars) ?? null;
 
+/** Total score needed to show `stars`. */
+export const scoreForStars = (season: SeasonConfig, stars: number): number =>
+  Math.max(0, (stars - season.fixedStars) * season.divisor);
+
+export interface TrackFix {
+  /** Slot level-ups needed (relic: one element = 4 slots). */
+  upgrades: number;
+  cost: number;
+  gold: number;
+  /** False when the cap stops the track before it earns enough. */
+  reached: boolean;
+  /** Points the track earns before stopping. */
+  points: number;
+}
+
+const MAX_STEPS = 20_000;
+
+/** Cheapest way to earn `points` from one track alone, upgrading the lowest slot first within the cap. */
+export const fixWithTrack = (
+  season: SeasonConfig,
+  track: TrackId,
+  start: readonly number[],
+  points: number,
+  cap: number,
+): TrackFix => {
+  const levels = [...start];
+  const goldPerStep = track === "relic" ? RELIC_SLOTS_PER_ELEMENT : 1;
+  let fix: TrackFix = { upgrades: 0, cost: 0, gold: 0, reached: points <= 0, points: 0 };
+
+  while (!fix.reached && fix.upgrades < MAX_STEPS) {
+    const open = levels.map((lv, i) => ({ lv, i })).filter(({ lv }) => lv < cap);
+    if (open.length === 0) break;
+    const lowest = open.reduce((a, b) => (b.lv < a.lv ? b : a));
+    const earned = fix.points + unitPoints(season, track, lowest.lv);
+    fix = {
+      upgrades: fix.upgrades + 1,
+      cost: fix.cost + unitCost(track, lowest.lv),
+      gold: fix.gold + goldCost(track, lowest.lv) * goldPerStep,
+      reached: earned >= points,
+      points: earned,
+    };
+    levels[lowest.i] += 1;
+  }
+  return fix;
+};
+
+/** Character levels (fractional) still needed to earn `points`, counting the climb up to the base. */
+export const characterLevelsNeeded = (season: SeasonConfig, level: number, progress: number, points: number): number => {
+  if (points <= 0) return 0;
+  const position = level + progress;
+  return Math.max(position, season.base) + points / season.weights.character - position;
+};
+
 export interface Projection {
   levels: number[];
   spent: number;

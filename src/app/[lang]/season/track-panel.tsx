@@ -3,9 +3,7 @@
 import { NumberField } from "@/components/number-field";
 import { ResourceIcon } from "@/components/resource-icon";
 import { useI18n } from "@/i18n/locale-context";
-import type { Dictionary } from "@/i18n/th";
 import {
-  RELIC_SLOT_ELEMENTS,
   RESOURCES,
   TRACKS,
   costToTarget,
@@ -40,23 +38,6 @@ interface TrackPanelProps {
 
 const TABLE_ROWS = 12;
 
-const slotLabel = (t: Dictionary, track: TrackId, index: number): string => {
-  switch (track) {
-    case "gear":
-      return t.season.tracks.gear.slots[index] ?? `#${index + 1}`;
-    case "skill":
-      return t.season.skillSlot(index + 1);
-    case "fantomon":
-      return t.season.petSlot(index + 1);
-    case "relic":
-      return t.season.relicSlot(t.elements[RELIC_SLOT_ELEMENTS[index]]);
-    default: {
-      const exhaustive: never = track;
-      return exhaustive;
-    }
-  }
-};
-
 export function TrackPanel({ track, season, inputs, days, budget, projection, scoreNow, scoreEnd, onChange }: TrackPanelProps) {
   const { t } = useI18n();
   const copy = t.season.panel;
@@ -69,10 +50,6 @@ export function TrackPanel({ track, season, inputs, days, budget, projection, sc
   const cap = projection.cappedAt;
   const rowCount = Number.isFinite(cap) ? Math.max(0, Math.min(TABLE_ROWS, cap - minLevel)) : TABLE_ROWS;
   const rows = Array.from({ length: rowCount }, (_, i) => minLevel + i);
-
-  const setLevel = (index: number, value: number) =>
-    onChange({ ...inputs, levels: inputs.levels.map((lv, i) => (i === index ? value : lv)) });
-  const setAll = (value: number) => onChange({ ...inputs, levels: inputs.levels.map(() => value) });
 
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-panel-border bg-panel p-4">
@@ -88,17 +65,6 @@ export function TrackPanel({ track, season, inputs, days, budget, projection, sc
           <span className="font-semibold text-accent">{formatNumber(scoreEnd)}</span>
         </div>
       </header>
-
-      <div className="flex flex-wrap items-end gap-2">
-        {inputs.levels.map((lv, i) => (
-          <div key={slotLabel(t, track, i)} className="w-24">
-            <NumberField compact label={slotLabel(t, track, i)} value={lv} max={999} onChange={(v) => setLevel(i, v)} />
-          </div>
-        ))}
-        <div className="w-28">
-          <NumberField compact label={copy.setAll} value={minLevel} max={999} onChange={setAll} />
-        </div>
-      </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         <NumberField
