@@ -1,13 +1,13 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { RelicSprite } from "@/components/relic-sprite";
 import { ResourceIcon } from "@/components/resource-icon";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { asset } from "@/lib/asset";
+import { KINGDOMS, relicsOf } from "@/lib/relics";
 import { RESOURCES } from "@/lib/season";
 
-const RELIC_ICONS = ["/relics/61001.webp", "/relics/62001.webp", "/relics/63001.webp"] as const;
+const RELIC_ICONS = KINGDOMS.map((kingdom) => relicsOf(kingdom)[0]);
 const RESOURCE_ICONS = [RESOURCES.rawOre.icon, RESOURCES.essence.icon, RESOURCES.blueSand.icon] as const;
 
 const cardClass = "group rounded-2xl border border-panel-border bg-panel p-5 transition-colors hover:border-accent";
@@ -26,8 +26,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <div className="grid gap-4 md:grid-cols-2">
         <Link href={`/${lang}/relics`} className={cardClass}>
           <div className="mb-3 flex gap-2">
-            {RELIC_ICONS.map((src) => (
-              <Image key={src} src={asset(src)} alt="" width={44} height={44} unoptimized className="h-auto" />
+            {RELIC_ICONS.map((relic) => (
+              <RelicSprite key={relic.id} relic={relic} className="size-11" />
             ))}
           </div>
           <h2 className="text-lg font-semibold group-hover:text-accent">{t.nav.relics}</h2>

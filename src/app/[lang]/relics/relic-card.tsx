@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { RelicSprite } from "@/components/relic-sprite";
 import { useI18n } from "@/i18n/locale-context";
-import { asset } from "@/lib/asset";
 import { TIER_INFO, type Tier } from "@/lib/classes";
 import { ELEMENT_INFO, RARITY_INFO, relicName, type Relic } from "@/lib/relics";
 import { toRoman } from "@/lib/roman";
@@ -43,15 +42,9 @@ export function RelicCard({ relic, owned, tier, large, onToggle }: RelicCardProp
         }`}
         style={{ background: `radial-gradient(circle, ${rarity.color} 0%, ${rarity.color}66 40%, transparent 70%)` }}
       />
-      <Image
-        src={asset(`/relics/${relic.id}.webp`)}
-        alt=""
-        width={96}
-        height={96}
-        unoptimized
-        className={`relative w-auto max-w-full object-contain transition ${large ? "h-20" : "h-16"} ${
-          owned ? "" : "opacity-45 grayscale"
-        }`}
+      <RelicSprite
+        relic={relic}
+        className={`relative transition ${large ? "size-20" : "size-16"} ${owned ? "" : "opacity-45 grayscale"}`}
       />
       <span
         className={`relative mt-1 line-clamp-2 min-h-[2.9em] font-medium leading-[1.45] ${large ? "text-xs" : "text-[11px]"} ${
