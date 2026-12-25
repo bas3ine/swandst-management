@@ -47,9 +47,9 @@ export function RelicSets({ kingdom, owned }: RelicSetsProps) {
                 ))}
               </div>
               {set.externalNames.length > 0 && (
-                <p className="mt-1 text-[10px] text-muted">{copy.external(set.externalNames.length)}</p>
+                <p className="mt-1 text-[11px] text-muted">{copy.external(set.externalNames.length)}</p>
               )}
-              <p className="mt-1 text-[11px] text-muted">
+              <p className="mt-1 text-xs leading-relaxed text-muted">
                 {set.bonuses
                   .map((b, i) => `${copy.bonusTiers[i] ?? copy.tier(i + 1)}: ${t.stats[b.stat] ?? b.stat} ${b.value === null ? "?" : `+${b.value}%`}`)
                   .join(" · ")}

@@ -171,8 +171,9 @@ export function TrackPanel({ track, season, inputs, days, budget, projection, sc
                 const points = unitPoints(season, track, lv);
                 const reachable = lv < Math.max(...projection.levels);
                 return (
-                  <tr key={lv} className={`border-t border-panel-border ${reachable ? "text-accent" : ""}`}>
-                    <td className="py-1 pr-2">
+                  <tr key={lv} className={`border-t border-panel-border ${reachable ? "font-semibold text-accent" : ""}`}>
+                    <td className="py-1 pr-2 whitespace-nowrap">
+                      {reachable ? "✓ " : ""}
                       {lv} → {lv + 1}
                     </td>
                     <td className="py-1 pr-2">{formatShort(cost)}</td>
@@ -185,7 +186,7 @@ export function TrackPanel({ track, season, inputs, days, budget, projection, sc
             </tbody>
           </table>
           {info.estimatedBelow !== undefined && minLevel < info.estimatedBelow && (
-            <p className="mt-1 text-[11px] text-muted">{copy.estimated(info.estimatedBelow)}</p>
+            <p className="mt-1 text-xs text-muted">{copy.estimated(info.estimatedBelow)}</p>
           )}
         </div>
       )}

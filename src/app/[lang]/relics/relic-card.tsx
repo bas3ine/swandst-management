@@ -22,7 +22,7 @@ export function RelicCard({ relic, owned, tier, large, onToggle }: RelicCardProp
   const altName = relicName(relic, locale === "th" ? "en" : "th");
   const stat = t.stats[relic.mainStat] ?? relic.mainStat;
   const element = ELEMENT_INFO[relic.element];
-  const tierColor = tier === null ? null : TIER_INFO[tier].color;
+  const tierColor = tier !== null && owned ? TIER_INFO[tier].color : null;
   const handleClick = () => onToggle(relic.id);
 
   return (
@@ -54,29 +54,31 @@ export function RelicCard({ relic, owned, tier, large, onToggle }: RelicCardProp
         }`}
       />
       <span
-        className={`relative mt-1 line-clamp-2 min-h-8 font-medium ${large ? "text-xs leading-4" : "text-[11px] leading-4"} ${
-          owned ? "text-[#3a3546]" : "text-[#8d8899]"
+        className={`relative mt-1 line-clamp-2 min-h-[2.9em] font-medium leading-[1.45] ${large ? "text-xs" : "text-[11px]"} ${
+          owned ? "text-[#3a3546]" : "text-[#5e5970]"
         }`}
       >
         {name}
       </span>
-      <span className="relative mt-0.5 text-[10px] text-[#6d6879]">{stat}</span>
-      <span className="relative mt-0.5 flex items-center gap-1 text-[10px] text-[#6d6879]">
+      <span className="relative mt-0.5 text-[11px] text-[#5e5970]">{stat}</span>
+      <span className="relative mt-0.5 flex items-center gap-1 text-[11px] text-[#5e5970]">
         <span className="inline-block size-2 rounded-full" style={{ background: element.color }} aria-hidden />
         {t.elements[relic.element]}
-        <span className="text-[#b5b0c0]">·</span>
+        <span className="text-[#8d8899]">·</span>
         {relic.area === null ? t.relics.card.cardOnly : t.relics.card.zone(toRoman(relic.area))}
       </span>
-      {tier !== null && tierColor !== null && (
+      {tier !== null && (
         <span
-          className="absolute left-1.5 top-1.5 rounded-full px-1.5 text-[10px] font-bold text-black"
-          style={{ background: tierColor }}
+          className={`absolute left-1.5 top-1.5 rounded-full px-1.5 text-[11px] font-bold ${
+            tierColor === null ? "bg-[#dcd8e3] text-[#4a4558]" : "text-black"
+          }`}
+          style={tierColor === null ? undefined : { background: tierColor }}
         >
           {tier}
         </span>
       )}
       {owned && (
-        <span className="absolute right-1.5 top-1.5 rounded-full bg-[#6cc070] px-1.5 text-[10px] font-bold text-white">{t.relics.card.owned}</span>
+        <span className="absolute right-1.5 top-1.5 rounded-full bg-[#2e7d32] px-1.5 text-[11px] font-bold text-white">{t.relics.card.owned}</span>
       )}
     </button>
   );

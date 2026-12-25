@@ -95,12 +95,14 @@ export const th = {
     loading: "กำลังโหลดคลัง relic…",
     classGuide: {
       title: "⚔️ แนวทางตามอาชีพ",
-      intro: "เลือกได้หลายอาชีพ (เช่น ตัวหลัก + ตัวรอง) — ระบบใช้ความสำคัญสูงสุดของแต่ละสเตตัสมาจัดอันดับและใส่สีบนการ์ด",
+      intro: "เลือกอาชีพของคุณ 1 อาชีพ (กดซ้ำเพื่อยกเลิก) — ระบบใช้ลำดับความสำคัญของสเตตัสมาจัดอันดับ และใส่สีบนการ์ดที่มีแล้ว",
       none: "ยังไม่ได้เลือกอาชีพ — จัดอันดับแบบสมดุล (ให้น้ำหนักตามความหายากอย่างเดียว)",
       elements: "ธาตุที่ควรเก็บ",
       primary: "(หลัก)",
       secondary: "(รอง)",
       others: "สเตตัสอื่นนอกจากนี้ = ไม่จำเป็นสำหรับอาชีพที่เลือก",
+      showDetails: "ดูลำดับสเตตัส",
+      hideDetails: "ซ่อนลำดับสเตตัส",
       sources:
         "อ้างอิง: Prydwen (Knight/Sorcerer build guide), Tien's Guides, BlueStacks class guide, Kanstein, Gameriftory — แนวทางชุมชน ปรับตามสกิลที่ใช้จริงได้",
     },
@@ -121,11 +123,12 @@ export const th = {
       missingOnly: "แสดงเฉพาะที่ยังไม่มี",
       gameLayout: "เรียง 3 คอลัมน์แบบในเกม",
       reset: "ล้างตัวกรอง",
+      show: "ตัวกรอง",
+      active: (n: number) => (n === 0 ? "ยังไม่ได้กรอง" : `กรองอยู่ ${n} อย่าง`),
     },
     teaser: {
       title: "อัปเดตจากรูปถ่าย",
       body: "อัปโหลดภาพหน้าสมุดภาพอาร์ติแฟกต์ แล้วระบบจะติ๊ก relic ที่มีให้อัตโนมัติ ไม่ต้องกดทีละใบ",
-      button: "เลือกรูป…",
     },
     gallery: {
       title: "สมุดภาพอาร์ติแฟกต์",
@@ -135,6 +138,8 @@ export const th = {
       clearBand: "ล้างแถบ",
       emptyBand: "ไม่มี relic ที่ตรงเงื่อนไขในแถบนี้",
       kingdomNav: "เลือกอาณาจักร",
+      confirmClearKingdom: (kingdom: string) => `ล้าง relic ที่มีทั้งหมดของ${kingdom}?`,
+      confirmClearRow: (row: string) => `ล้าง relic ที่มีในแถบ ${row}?`,
     },
     card: {
       owned: "มี",

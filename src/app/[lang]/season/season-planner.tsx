@@ -144,7 +144,7 @@ export function SeasonPlanner() {
                 type="button"
                 aria-pressed={inputs.season === id}
                 onClick={() => update({ season: id })}
-                className={`rounded-full px-4 py-1.5 text-sm transition ${
+                className={`min-h-11 rounded-full px-4 text-sm transition md:min-h-9 ${
                   inputs.season === id ? "bg-accent font-semibold text-black" : "border border-panel-border text-muted hover:text-foreground"
                 }`}
               >
@@ -214,7 +214,7 @@ export function SeasonPlanner() {
       <button
         type="button"
         onClick={() => setInputs(DEFAULT_INPUTS)}
-        className="self-start text-sm text-muted underline hover:text-foreground"
+        className="min-h-11 self-start px-2 text-sm text-muted underline hover:text-foreground"
       >
         {copy.reset}
       </button>

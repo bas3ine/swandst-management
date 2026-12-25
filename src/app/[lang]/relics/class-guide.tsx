@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { getDictionary } from "@/i18n/dictionaries";
 import { useI18n } from "@/i18n/locale-context";
 import {
@@ -49,9 +50,10 @@ function Pill({ label, tier, dot }: { label: string; tier: Tier; dot?: string })
 export function ClassGuidePanel({ classes, onChange }: ClassGuidePanelProps) {
   const { locale, t } = useI18n();
   const copy = t.relics.classGuide;
+  const [expanded, setExpanded] = useState(false);
 
   const handleToggle = (id: ClassId) =>
-    onChange(classes.includes(id) ? classes.filter((c) => c !== id) : [...classes, id]);
+    onChange(classes.includes(id) ? [] : [id]);
 
   const elementStats = [...new Set(classes.map((id) => CLASS_GUIDES[id].elementStat))];
 
@@ -72,7 +74,7 @@ export function ClassGuidePanel({ classes, onChange }: ClassGuidePanelProps) {
               type="button"
               aria-pressed={active}
               onClick={() => handleToggle(id)}
-              className={`flex flex-col items-start rounded-xl border px-3 py-1.5 text-left transition ${
+              className={`flex min-h-11 flex-col items-start justify-center rounded-xl border px-3 py-1.5 text-left transition ${
                 active ? "text-black" : "border-panel-border text-foreground hover:border-muted"
               }`}
               style={active ? { background: guide.color, borderColor: guide.color } : undefined}
@@ -81,7 +83,7 @@ export function ClassGuidePanel({ classes, onChange }: ClassGuidePanelProps) {
                 {t.classes[id].name}
                 {locale === "th" && <span className="font-normal opacity-70"> {getDictionary("en").classes[id].name}</span>}
               </span>
-              <span className={`text-[10px] ${active ? "opacity-70" : "text-muted"}`}>{t.classes[id].role}</span>
+              <span className={`text-[11px] ${active ? "opacity-80" : "text-muted"}`}>{t.classes[id].role}</span>
             </button>
           );
         })}
@@ -90,7 +92,16 @@ export function ClassGuidePanel({ classes, onChange }: ClassGuidePanelProps) {
       {classes.length === 0 ? (
         <p className="rounded-xl bg-background/60 p-3 text-sm text-muted">{copy.none}</p>
       ) : (
-        <div className="flex flex-col gap-2 rounded-xl bg-background/60 p-3">
+        <>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((prev) => !prev)}
+          className="min-h-11 self-start rounded-full border border-panel-border px-4 text-sm text-muted hover:text-foreground lg:hidden"
+        >
+          {expanded ? copy.hideDetails : copy.showDetails} {expanded ? "▲" : "▼"}
+        </button>
+        <div className={`${expanded ? "flex" : "hidden"} flex-col gap-2 rounded-xl bg-background/60 p-3 lg:flex`}>
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="w-28 shrink-0 text-xs text-muted">{copy.elements}</span>
             {ELEMENTS.flatMap((element) => {
@@ -123,12 +134,12 @@ export function ClassGuidePanel({ classes, onChange }: ClassGuidePanelProps) {
               </div>
             );
           })}
-          <p className="text-[11px] text-muted">
+          <p className="text-xs text-muted">
             <span className="mr-1 inline-block size-2 rounded-full align-middle" style={{ background: TIER_INFO.C.color }} />
             {copy.others}
           </p>
 
-          <ul className="mt-1 flex flex-col gap-1 text-[11px] text-muted">
+          <ul className="mt-1 flex flex-col gap-1 text-xs leading-relaxed text-muted">
             {classes.map((id) => (
               <li key={id}>
                 <span className="font-semibold" style={{ color: CLASS_GUIDES[id].color }}>
@@ -139,6 +150,7 @@ export function ClassGuidePanel({ classes, onChange }: ClassGuidePanelProps) {
             ))}
           </ul>
         </div>
+        </>
       )}
       <p className="text-[10px] text-muted">{copy.sources}</p>
     </section>

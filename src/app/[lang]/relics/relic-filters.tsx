@@ -1,6 +1,6 @@
 "use client";
 
-import type { ChangeEvent } from "react";
+import { useState, type ChangeEvent } from "react";
 import { useI18n } from "@/i18n/locale-context";
 import {
   ELEMENTS,
@@ -34,7 +34,9 @@ const isStatGroup = (value: string): value is StatGroup => (STAT_GROUPS as reado
 const isElementStat = (value: string): value is ElementStat => (ELEMENT_STATS as readonly string[]).includes(value);
 const isMinTier = (value: string): value is MinTier => (MIN_TIERS as readonly string[]).includes(value);
 
-const selectClass = "rounded-lg border border-panel-border bg-background px-2 py-1.5 text-sm disabled:opacity-40";
+const selectClass =
+  "min-h-11 rounded-lg border border-input-border bg-background px-2 text-base disabled:opacity-40 sm:text-sm md:min-h-9";
+const checkboxLabelClass = "flex min-h-11 items-center gap-2 md:min-h-8";
 
 export function RelicFiltersBar({
   filters,
@@ -50,6 +52,15 @@ export function RelicFiltersBar({
 }: RelicFiltersProps) {
   const { t } = useI18n();
   const copy = t.relics.filters;
+  const [expanded, setExpanded] = useState(false);
+  const activeCount = [
+    filters.elements.length > 0,
+    filters.statGroup !== "all",
+    filters.mainStat !== "all",
+    filters.elementStat !== "all",
+    hasClasses && filters.minTier !== "all",
+    missingOnly,
+  ].filter(Boolean).length;
   const visibleStats = MAIN_STATS.filter((s) => filters.statGroup === "all" || statGroup(s) === filters.statGroup);
 
   const handleElement = (element: Element) =>
@@ -84,6 +95,20 @@ export function RelicFiltersBar({
 
   return (
     <section className="flex flex-col gap-3 rounded-2xl border border-panel-border bg-panel p-4">
+      <button
+        type="button"
+        aria-expanded={expanded}
+        onClick={() => setExpanded((prev) => !prev)}
+        className="flex min-h-11 items-center justify-between gap-2 text-left lg:hidden"
+      >
+        <span className="font-semibold">
+          {copy.show} <span className="text-sm font-normal text-muted">· {copy.active(activeCount)}</span>
+        </span>
+        <span className="text-muted" aria-hidden>
+          {expanded ? "▲" : "▼"}
+        </span>
+      </button>
+      <div className={`${expanded ? "flex" : "hidden"} flex-col gap-3 lg:flex`}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="w-16 text-sm text-muted">{copy.element}</span>
         {ELEMENTS.map((element) => {
@@ -94,7 +119,7 @@ export function RelicFiltersBar({
               type="button"
               aria-pressed={active}
               onClick={() => handleElement(element)}
-              className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition ${
+              className={`flex min-h-11 items-center gap-1.5 rounded-full border px-3 text-sm transition md:min-h-8 ${
                 active ? "border-transparent text-black" : "border-panel-border text-muted hover:text-foreground"
               }`}
               style={active ? { background: ELEMENT_INFO[element].color } : undefined}
@@ -138,7 +163,6 @@ export function RelicFiltersBar({
           value={hasClasses ? filters.minTier : "all"}
           onChange={handleMinTier}
           disabled={!hasClasses}
-          title={hasClasses ? undefined : copy.pickClassFirst}
           className={selectClass}
         >
           {MIN_TIERS.map((tier) => (
@@ -148,24 +172,30 @@ export function RelicFiltersBar({
             </option>
           ))}
         </select>
+        {!hasClasses && <span className="text-xs text-muted">({copy.pickClassFirst})</span>}
       </div>
 
-      <div className="flex flex-wrap items-center gap-4 text-sm">
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={hideOthers} onChange={(e) => onHideOthersChange(e.target.checked)} />
+      <div className="flex flex-wrap items-center gap-x-4 text-sm">
+        <label className={checkboxLabelClass}>
+          <input type="checkbox" className="size-5 md:size-4" checked={hideOthers} onChange={(e) => onHideOthersChange(e.target.checked)} />
           {copy.hideOthers}
         </label>
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={missingOnly} onChange={(e) => onMissingOnlyChange(e.target.checked)} />
+        <label className={checkboxLabelClass}>
+          <input type="checkbox" className="size-5 md:size-4" checked={missingOnly} onChange={(e) => onMissingOnlyChange(e.target.checked)} />
           {copy.missingOnly}
         </label>
-        <label className="flex items-center gap-2">
-          <input type="checkbox" checked={gameLayout} onChange={(e) => onGameLayoutChange(e.target.checked)} />
+        <label className={checkboxLabelClass}>
+          <input type="checkbox" className="size-5 md:size-4" checked={gameLayout} onChange={(e) => onGameLayoutChange(e.target.checked)} />
           {copy.gameLayout}
         </label>
-        <button type="button" onClick={onReset} className="ml-auto text-muted underline hover:text-foreground">
+        <button
+          type="button"
+          onClick={onReset}
+          className="ml-auto min-h-11 px-2 text-muted underline hover:text-foreground md:min-h-8"
+        >
           {copy.reset}
         </button>
+      </div>
       </div>
     </section>
   );

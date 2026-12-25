@@ -38,7 +38,7 @@ export function SiteNav() {
   const labels: Record<Section, string> = { "": t.nav.home, "/relics": t.nav.relics, "/season": t.nav.season };
 
   return (
-    <header className="sticky top-0 z-20 border-b border-panel-border bg-background/85 backdrop-blur">
+    <header className="z-20 border-b md:sticky md:top-0 border-panel-border bg-background/85 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-4 py-3">
         <span className="mr-3 shrink-0 font-semibold text-accent">SxS Manager</span>
         {SECTIONS.map((section) => {
@@ -48,7 +48,7 @@ export function SiteNav() {
               key={section}
               href={`/${locale}${section}`}
               aria-current={active ? "page" : undefined}
-              className={`shrink-0 rounded-full px-4 py-1.5 text-sm transition-colors ${
+              className={`flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm transition-colors md:min-h-9 ${
                 active ? "bg-accent font-semibold text-black" : "text-muted hover:bg-panel hover:text-foreground"
               }`}
             >
@@ -62,7 +62,7 @@ export function SiteNav() {
           aria-label={t.nav.switchLabel}
           title={t.nav.switchLabel}
           onClick={() => rememberLocale(target)}
-          className="ml-auto shrink-0 rounded-full border border-panel-border px-3 py-1.5 text-xs font-semibold text-muted transition-colors hover:border-accent hover:text-foreground"
+          className="ml-auto flex min-h-11 shrink-0 items-center rounded-full border border-panel-border px-3 text-xs md:min-h-9 font-semibold text-muted transition-colors hover:border-accent hover:text-foreground"
         >
           🌐 {t.nav.switchText}
         </Link>

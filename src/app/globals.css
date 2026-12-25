@@ -5,6 +5,7 @@
   --foreground: #ecebf4;
   --panel: #1c1e2b;
   --panel-border: #2c2f42;
+  --input-border: #5a5f7a;
   --muted: #9a9cb3;
   --accent: #d9e36a;
 }
@@ -14,6 +15,7 @@
   --color-foreground: var(--foreground);
   --color-panel: var(--panel);
   --color-panel-border: var(--panel-border);
+  --color-input-border: var(--input-border);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --font-sans: "Sukhumvit Set", "Noto Sans Thai", "Leelawadee UI", Tahoma, system-ui, sans-serif;

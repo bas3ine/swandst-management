@@ -19,13 +19,6 @@ export function PhotoImportTeaser() {
         </h2>
         <p className="text-xs text-muted">{copy.body}</p>
       </div>
-      <button
-        type="button"
-        disabled
-        className="cursor-not-allowed rounded-full border border-panel-border px-4 py-1.5 text-sm text-muted opacity-60"
-      >
-        {copy.button}
-      </button>
     </section>
   );
 }

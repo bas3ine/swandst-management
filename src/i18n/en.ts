@@ -97,12 +97,14 @@ export const en: Dictionary = {
     loading: "Loading relic collection…",
     classGuide: {
       title: "⚔️ Class build guide",
-      intro: "Pick one or more classes (e.g. main + alt). Each stat uses its highest priority across your picks to rank relics and color the cards.",
+      intro: "Pick your class (tap again to clear). Its stat priorities rank the relics and color the cards you own.",
       none: "No class selected — ranking is balanced (by rarity only)",
       elements: "Elements to collect",
       primary: "(main)",
       secondary: "(alt)",
-      others: "Any other stat = not needed for the selected classes",
+      others: "Any other stat = not needed for this class",
+      showDetails: "Show stat priorities",
+      hideDetails: "Hide stat priorities",
       sources:
         "Sources: Prydwen (Knight/Sorcerer build guides), Tien's Guides, BlueStacks class guide, Kanstein, Gameriftory — community guidance, adjust to the skills you actually use",
     },
@@ -123,11 +125,12 @@ export const en: Dictionary = {
       missingOnly: "Show missing only",
       gameLayout: "3-column in-game layout",
       reset: "Reset filters",
+      show: "Filters",
+      active: (n: number) => (n === 0 ? "none active" : `${n} active`),
     },
     teaser: {
       title: "Update from a screenshot",
       body: "Upload a screenshot of your artifact album and owned relics will be ticked automatically — no more tapping one by one.",
-      button: "Choose image…",
     },
     gallery: {
       title: "Artifact album",
@@ -137,6 +140,8 @@ export const en: Dictionary = {
       clearBand: "Clear row",
       emptyBand: "No relic in this row matches the filters",
       kingdomNav: "Choose kingdom",
+      confirmClearKingdom: (kingdom: string) => `Clear every owned relic in ${kingdom}?`,
+      confirmClearRow: (row: string) => `Clear owned relics in the ${row} row?`,
     },
     card: {
       owned: "Owned",

@@ -68,7 +68,7 @@ function PullRow({ plan, best }: { plan: PullPlan; best: boolean }) {
         )}
         {t.kingdoms[plan.kingdom].short}
         {plan.element && ` · ${t.elements[plan.element]}`}
-        {best && <span className="rounded bg-accent px-1.5 text-[10px] font-bold text-black">{t.relics.recs.recommended}</span>}
+        {best && <span className="rounded bg-accent px-1.5 text-[11px] font-bold text-black">{t.relics.recs.recommended}</span>}
       </span>
       <span className="text-right text-xs">
         <span className="font-semibold">{formatPercent(atLeastOne(plan.newChancePerPull, 10), 1)}</span>
@@ -117,7 +117,7 @@ export function RelicRecommendations({ ctx, kingdom }: RelicRecommendationsProps
                   <span className="font-semibold" style={{ color: banner.color }}>
                     {t.banners[banner.id].name}
                   </span>
-                  <span className="text-[10px] text-muted">{t.banners[banner.id].pity}</span>
+                  <span className="text-[11px] text-muted">{t.banners[banner.id].pity}</span>
                 </div>
                 <ul>
                   {plans.map((plan, i) => (

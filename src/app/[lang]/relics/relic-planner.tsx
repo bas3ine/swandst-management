@@ -19,6 +19,7 @@ import {
   relicsOf,
   type Element,
   type Kingdom,
+  type Rarity,
   type RelicFilters,
 } from "@/lib/relics";
 import { useStoredState } from "@/lib/use-stored-state";
@@ -78,7 +79,7 @@ const parsePrefs = (raw: unknown): RelicPrefs | null => {
     kingdom: oneOf(raw.kingdom, KINGDOMS, DEFAULT_PREFS.kingdom),
     filters: parseFilters(raw.filters),
     classes: Array.isArray(raw.classes)
-      ? CLASS_IDS.filter((id) => (raw.classes as unknown[]).includes(id))
+      ? CLASS_IDS.filter((id) => (raw.classes as unknown[]).includes(id)).slice(0, 1)
       : DEFAULT_PREFS.classes,
     hideOthers: bool(raw.hideOthers, DEFAULT_PREFS.hideOthers),
     missingOnly: bool(raw.missingOnly, DEFAULT_PREFS.missingOnly),
@@ -114,6 +115,16 @@ export function RelicPlanner() {
       return [...next];
     });
 
+  const handleClearKingdom = () => {
+    if (!window.confirm(gallery.confirmClearKingdom(t.kingdoms[prefs.kingdom].name))) return;
+    handleSetMany(kingdomRelics.map((r) => r.id), false);
+  };
+
+  const handleBand = (rarity: Rarity, ids: readonly string[], markAll: boolean) => {
+    if (!markAll && !window.confirm(gallery.confirmClearRow(t.rarities[rarity]))) return;
+    handleSetMany(ids, markAll);
+  };
+
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
       <div className="flex min-w-0 flex-col gap-4">
@@ -132,20 +143,19 @@ export function RelicPlanner() {
           onReset={() => updatePrefs({ filters: DEFAULT_FILTERS, missingOnly: false })}
         />
 
-        <PhotoImportTeaser />
-
         <section className="overflow-hidden rounded-2xl border border-[#d9d4e2] bg-[#e9e6ef] text-[#3a3546]">
           <header className="flex flex-wrap items-end justify-between gap-2 px-4 pt-4">
             <div>
               <h2 className="text-lg font-bold">
                 {gallery.title} ({ownedInKingdom}/{kingdomRelics.length})
               </h2>
-              <p className="text-xs text-[#6d6879]">{gallery.hint}</p>
+              <p className="text-xs text-[#5e5970]">{gallery.hint}</p>
             </div>
             <button
               type="button"
-              onClick={() => handleSetMany(kingdomRelics.map((r) => r.id), false)}
-              className="text-xs text-[#6d6879] underline hover:text-[#3a3546]"
+              onClick={handleClearKingdom}
+              disabled={ownedInKingdom === 0}
+              className="min-h-11 rounded-full border border-[#cfc9da] px-3 text-xs text-[#b4232f] hover:bg-white disabled:text-[#8d8899] disabled:opacity-60 md:min-h-9"
             >
               {gallery.clearKingdom}
             </button>
@@ -163,20 +173,23 @@ export function RelicPlanner() {
               <div key={rarity} className="px-4 py-3">
                 <div className="mb-2 flex items-center gap-2">
                   <span className="h-px flex-1" style={{ background: RARITY_INFO[rarity].color }} />
-                  <span className="text-sm font-semibold" style={{ color: RARITY_INFO[rarity].color }}>
+                  <span className="flex items-center gap-1.5 text-sm font-semibold text-[#3a3546]">
+                    <span className="size-2.5 rounded-full" style={{ background: RARITY_INFO[rarity].color }} aria-hidden />
                     {t.rarities[rarity]} {bandOwned}/{band.length}
                   </span>
                   <button
                     type="button"
-                    onClick={() => handleSetMany(band.map((r) => r.id), bandOwned < band.length)}
-                    className="rounded-full border border-[#cfc9da] px-2 text-[11px] text-[#6d6879] hover:bg-white"
+                    onClick={() => handleBand(rarity, band.map((r) => r.id), bandOwned < band.length)}
+                    className={`min-h-11 rounded-full border border-[#cfc9da] px-3 text-xs hover:bg-white md:min-h-8 ${
+                      bandOwned < band.length ? "text-[#4a4558]" : "text-[#b4232f]"
+                    }`}
                   >
                     {bandOwned < band.length ? gallery.markBand : gallery.clearBand}
                   </button>
                   <span className="h-px flex-1" style={{ background: RARITY_INFO[rarity].color }} />
                 </div>
                 {visible.length === 0 ? (
-                  <p className="py-2 text-center text-xs text-[#8d8899]">{gallery.emptyBand}</p>
+                  <p className="py-2 text-center text-xs text-[#5e5970]">{gallery.emptyBand}</p>
                 ) : (
                   <div
                     className={`grid gap-2 ${
@@ -208,13 +221,13 @@ export function RelicPlanner() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => updatePrefs({ kingdom })}
-                  className={`flex shrink-0 flex-col items-center rounded-full px-5 py-1 leading-tight transition ${
+                  className={`flex min-h-11 shrink-0 flex-col items-center justify-center rounded-full px-5 py-1 leading-tight transition ${
                     active ? "bg-[#d9e36a] text-[#2b2833]" : "text-white/80 hover:bg-white/10"
                   }`}
                 >
                   <span className="text-sm font-semibold">{t.kingdoms[kingdom].name}</span>
                   {t.kingdoms[kingdom].collection && (
-                    <span className="text-[10px] opacity-75">{t.kingdoms[kingdom].collection}</span>
+                    <span className="text-[11px] opacity-80">{t.kingdoms[kingdom].collection}</span>
                   )}
                 </button>
               );
@@ -223,6 +236,8 @@ export function RelicPlanner() {
         </section>
 
         <RelicSets kingdom={prefs.kingdom} owned={owned} />
+
+        <PhotoImportTeaser />
       </div>
 
       <aside className="min-w-0">
