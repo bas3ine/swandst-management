@@ -13,14 +13,18 @@ import {
   MIN_TIERS,
   RARITIES,
   RARITY_INFO,
+  REC_MODES,
   RELIC_IDS,
   STAT_GROUPS,
   matchesFilters,
   relicsOf,
+  statsInGroup,
   type Element,
   type Kingdom,
   type Rarity,
+  type RecMode,
   type RelicFilters,
+  type StatGroup,
 } from "@/lib/relics";
 import { useStoredState } from "@/lib/use-stored-state";
 import { ClassGuidePanel } from "./class-guide";
@@ -37,6 +41,7 @@ interface RelicPrefs {
   hideOthers: boolean;
   missingOnly: boolean;
   gameLayout: boolean;
+  recMode: RecMode;
 }
 
 const DEFAULT_PREFS: RelicPrefs = {
@@ -46,6 +51,7 @@ const DEFAULT_PREFS: RelicPrefs = {
   hideOthers: true,
   missingOnly: false,
   gameLayout: true,
+  recMode: "priority",
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -57,6 +63,16 @@ const oneOf = <T extends string>(value: unknown, options: readonly T[], fallback
 const parseOwned = (raw: unknown): string[] | null =>
   Array.isArray(raw) ? raw.filter((id): id is string => typeof id === "string" && RELIC_IDS.has(id)) : null;
 
+const isMainStat = (value: unknown): value is string => typeof value === "string" && MAIN_STATS.includes(value);
+
+/** Reads `mainStats`, or the single `mainStat` / `statGroup` saved by earlier versions. */
+const parseMainStats = (raw: Record<string, unknown>): string[] => {
+  if (Array.isArray(raw.mainStats)) return MAIN_STATS.filter((stat) => (raw.mainStats as unknown[]).includes(stat));
+  if (isMainStat(raw.mainStat)) return [raw.mainStat];
+  const group = oneOf<StatGroup | "all">(raw.statGroup, ["all", ...STAT_GROUPS], "all");
+  return group === "all" ? [] : statsInGroup(group);
+};
+
 const parseFilters = (raw: unknown): RelicFilters => {
   if (!isRecord(raw)) return DEFAULT_FILTERS;
   const elements = Array.isArray(raw.elements)
@@ -64,8 +80,7 @@ const parseFilters = (raw: unknown): RelicFilters => {
     : [];
   return {
     elements,
-    statGroup: oneOf(raw.statGroup, ["all", ...STAT_GROUPS], "all"),
-    mainStat: oneOf(raw.mainStat, ["all", ...MAIN_STATS], "all"),
+    mainStats: parseMainStats(raw),
     elementStat: oneOf(raw.elementStat, ["all", ...ELEMENT_STATS], "all"),
     minTier: oneOf(raw.minTier, MIN_TIERS, "all"),
   };
@@ -84,6 +99,7 @@ const parsePrefs = (raw: unknown): RelicPrefs | null => {
     hideOthers: bool(raw.hideOthers, DEFAULT_PREFS.hideOthers),
     missingOnly: bool(raw.missingOnly, DEFAULT_PREFS.missingOnly),
     gameLayout: bool(raw.gameLayout, DEFAULT_PREFS.gameLayout),
+    recMode: oneOf(raw.recMode, REC_MODES, DEFAULT_PREFS.recMode),
   };
 };
 
@@ -96,8 +112,8 @@ export function RelicPlanner() {
   const [prefs, setPrefs] = useStoredState<RelicPrefs>("sxs.relics.prefs.v1", DEFAULT_PREFS, parsePrefs);
   const owned = useMemo(() => new Set(ownedList), [ownedList]);
   const ctx = useMemo(
-    () => ({ owned, filters: prefs.filters, classes: prefs.classes }),
-    [owned, prefs.filters, prefs.classes],
+    () => ({ owned, filters: prefs.filters, classes: prefs.classes, mode: prefs.recMode }),
+    [owned, prefs.filters, prefs.classes, prefs.recMode],
   );
 
   const kingdomRelics = relicsOf(prefs.kingdom);
@@ -241,7 +257,7 @@ export function RelicPlanner() {
       </div>
 
       <aside className="min-w-0">
-        <RelicRecommendations ctx={ctx} kingdom={prefs.kingdom} />
+        <RelicRecommendations ctx={ctx} kingdom={prefs.kingdom} onModeChange={(recMode) => updatePrefs({ recMode })} />
       </aside>
     </div>
   );

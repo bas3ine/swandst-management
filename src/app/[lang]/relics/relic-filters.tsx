@@ -6,16 +6,13 @@ import {
   ELEMENTS,
   ELEMENT_INFO,
   ELEMENT_STATS,
-  MAIN_STATS,
   MIN_TIERS,
-  STAT_GROUPS,
-  statGroup,
   type Element,
   type ElementStat,
   type MinTier,
   type RelicFilters,
-  type StatGroup,
 } from "@/lib/relics";
+import { MainStatPicker } from "./main-stat-picker";
 
 interface RelicFiltersProps {
   filters: RelicFilters;
@@ -30,7 +27,6 @@ interface RelicFiltersProps {
   onReset: () => void;
 }
 
-const isStatGroup = (value: string): value is StatGroup => (STAT_GROUPS as readonly string[]).includes(value);
 const isElementStat = (value: string): value is ElementStat => (ELEMENT_STATS as readonly string[]).includes(value);
 const isMinTier = (value: string): value is MinTier => (MIN_TIERS as readonly string[]).includes(value);
 
@@ -55,13 +51,11 @@ export function RelicFiltersBar({
   const [expanded, setExpanded] = useState(false);
   const activeCount = [
     filters.elements.length > 0,
-    filters.statGroup !== "all",
-    filters.mainStat !== "all",
+    filters.mainStats.length > 0,
     filters.elementStat !== "all",
     hasClasses && filters.minTier !== "all",
     missingOnly,
   ].filter(Boolean).length;
-  const visibleStats = MAIN_STATS.filter((s) => filters.statGroup === "all" || statGroup(s) === filters.statGroup);
 
   const handleElement = (element: Element) =>
     onFiltersChange({
@@ -71,17 +65,7 @@ export function RelicFiltersBar({
         : [...filters.elements, element],
     });
 
-  const handleGroup = (event: ChangeEvent<HTMLSelectElement>) => {
-    const value = event.target.value;
-    const group = isStatGroup(value) ? value : "all";
-    const keepStat = filters.mainStat === "all" || group === "all" || statGroup(filters.mainStat) === group;
-    onFiltersChange({ ...filters, statGroup: group, mainStat: keepStat ? filters.mainStat : "all" });
-  };
-
-  const handleMainStat = (event: ChangeEvent<HTMLSelectElement>) => {
-    const value = event.target.value;
-    onFiltersChange({ ...filters, mainStat: MAIN_STATS.includes(value) ? value : "all" });
-  };
+  const handleMainStats = (mainStats: string[]) => onFiltersChange({ ...filters, mainStats });
 
   const handleElementStat = (event: ChangeEvent<HTMLSelectElement>) => {
     const value = event.target.value;
@@ -134,22 +118,7 @@ export function RelicFiltersBar({
 
       <div className="flex flex-wrap items-center gap-2">
         <span className="w-16 text-sm text-muted">{copy.options}</span>
-        <select aria-label={copy.statGroupAria} value={filters.statGroup} onChange={handleGroup} className={selectClass}>
-          <option value="all">{copy.allGroups}</option>
-          {STAT_GROUPS.map((g) => (
-            <option key={g} value={g}>
-              {t.statGroups[g]}
-            </option>
-          ))}
-        </select>
-        <select aria-label={copy.mainStatAria} value={filters.mainStat} onChange={handleMainStat} className={selectClass}>
-          <option value="all">{copy.allMainStats}</option>
-          {visibleStats.map((s) => (
-            <option key={s} value={s}>
-              {t.stats[s] ?? s}
-            </option>
-          ))}
-        </select>
+        <MainStatPicker selected={filters.mainStats} onChange={handleMainStats} />
         <select aria-label={copy.elementStatAria} value={filters.elementStat} onChange={handleElementStat} className={selectClass}>
           <option value="all">{copy.elementStatAll}</option>
           {ELEMENT_STATS.map((s) => (

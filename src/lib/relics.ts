@@ -1,4 +1,4 @@
-import { TIERS, classFactor, statTier, type ClassId } from "@/lib/classes";
+import { TIERS, classFactor, statTier, type ClassId, type Tier } from "@/lib/classes";
 import relicData from "@/data/relics.json";
 import type { Locale } from "@/i18n/config";
 
@@ -136,19 +136,20 @@ export type MinTier = (typeof MIN_TIERS)[number];
 
 export interface RelicFilters {
   elements: Element[];
-  statGroup: StatGroup | "all";
-  mainStat: string;
+  /** Empty means every main stat. */
+  mainStats: string[];
   elementStat: ElementStat | "all";
   minTier: MinTier;
 }
 
 export const DEFAULT_FILTERS: RelicFilters = {
   elements: [],
-  statGroup: "all",
-  mainStat: "all",
+  mainStats: [],
   elementStat: "all",
   minTier: "all",
 };
+
+export const statsInGroup = (group: StatGroup): string[] => MAIN_STATS.filter((stat) => statGroup(stat) === group);
 
 const meetsTier = (relic: Relic, minTier: MinTier, classes: readonly ClassId[]): boolean => {
   if (minTier === "all") return true;
@@ -158,8 +159,7 @@ const meetsTier = (relic: Relic, minTier: MinTier, classes: readonly ClassId[]):
 
 export const matchesFilters = (relic: Relic, filters: RelicFilters, classes: readonly ClassId[]): boolean =>
   (filters.elements.length === 0 || filters.elements.includes(relic.element)) &&
-  (filters.statGroup === "all" || statGroup(relic.mainStat) === filters.statGroup) &&
-  (filters.mainStat === "all" || relic.mainStat === filters.mainStat) &&
+  (filters.mainStats.length === 0 || filters.mainStats.includes(relic.mainStat)) &&
   (filters.elementStat === "all" || relic.elementStat === filters.elementStat) &&
   meetsTier(relic, filters.minTier, classes);
 
@@ -183,32 +183,82 @@ const setFactor = (relic: Relic, owned: ReadonlySet<string>): number => {
   return !owned.has(relic.id) && progress.owned === progress.tracked - 1 ? 1.5 : 1;
 };
 
+/**
+ * "count" treats every missing relic as equally wanted and ignores filters and class;
+ * "priority" counts only relics that pass the filters and ranks by class tier S → A → B.
+ */
+export const REC_MODES = ["count", "priority"] as const;
+export type RecMode = (typeof REC_MODES)[number];
+
 export interface ValueContext {
   owned: ReadonlySet<string>;
   filters: RelicFilters;
   classes: readonly ClassId[];
+  mode: RecMode;
 }
 
-/** Value of obtaining this relic now; 0 if already owned or filtered out. */
+/** Value of obtaining this relic now; 0 if already owned or not wanted in this mode. */
 export const relicValue = (relic: Relic, ctx: ValueContext): number => {
-  if (ctx.owned.has(relic.id) || !matchesFilters(relic, ctx.filters, ctx.classes)) return 0;
-  return RARITY_INFO[relic.rarity].weight * classFactor(relic, ctx.classes) * setFactor(relic, ctx.owned);
+  if (ctx.owned.has(relic.id)) return 0;
+  switch (ctx.mode) {
+    case "count":
+      return 1;
+    case "priority":
+      return matchesFilters(relic, ctx.filters, ctx.classes)
+        ? RARITY_INFO[relic.rarity].weight * classFactor(relic, ctx.classes) * setFactor(relic, ctx.owned)
+        : 0;
+    default: {
+      const unhandled: never = ctx.mode;
+      throw new Error(`Unknown recommendation mode: ${String(unhandled)}`);
+    }
+  }
 };
 
 export const relicsOf = (kingdom: Kingdom): Relic[] => RELICS.filter((r) => r.kingdom === kingdom);
 
-interface PoolStats {
-  /** Chance that one random relic of this pool is new and wanted. */
+/** Expected outcome of one fruit or pull. */
+export interface Yield {
+  /** Expected value (rarity × class priority × set bonus). */
+  value: number;
+  /** Chance of a new wanted relic. */
   newChance: number;
-  /** Average value of one random relic of this pool. */
-  avgValue: number;
+  /** Chance of a new wanted relic per class tier; all zero without a class or in "count" mode. */
+  tierChance: Record<Tier, number>;
 }
 
-const poolStats = (pool: readonly Relic[], ctx: ValueContext): PoolStats => {
-  if (pool.length === 0) return { newChance: 0, avgValue: 0 };
-  const wantedMissing = pool.filter((r) => relicValue(r, ctx) > 0).length;
-  const totalValue = pool.reduce((sum, r) => sum + relicValue(r, ctx), 0);
-  return { newChance: wantedMissing / pool.length, avgValue: totalValue / pool.length };
+const EMPTY_YIELD: Yield = { value: 0, newChance: 0, tierChance: { S: 0, A: 0, B: 0, C: 0 } };
+
+const addYield = (a: Yield, b: Yield): Yield => ({
+  value: a.value + b.value,
+  newChance: a.newChance + b.newChance,
+  tierChance: { S: a.tierChance.S + b.tierChance.S, A: a.tierChance.A + b.tierChance.A, B: a.tierChance.B + b.tierChance.B, C: a.tierChance.C + b.tierChance.C },
+});
+
+/** Yield of getting this exact relic with the given chance. */
+const relicYield = (relic: Relic, chance: number, ctx: ValueContext): Yield => {
+  const value = relicValue(relic, ctx);
+  if (value === 0) return EMPTY_YIELD;
+  const tier = ctx.mode === "priority" ? statTier(relic.mainStat, ctx.classes) : null;
+  const tierChance = { ...EMPTY_YIELD.tierChance };
+  if (tier !== null) tierChance[tier] = chance;
+  return { value: chance * value, newChance: chance, tierChance };
+};
+
+/** Yield of getting one uniformly random relic of the pool with the given chance. */
+const poolYield = (pool: readonly Relic[], chance: number, ctx: ValueContext): Yield =>
+  pool.length === 0
+    ? EMPTY_YIELD
+    : pool.reduce((acc, relic) => addYield(acc, relicYield(relic, chance / pool.length, ctx)), EMPTY_YIELD);
+
+const TIE = 1e-12;
+
+/** Sort comparator, best first: by tier S → A → B → C in "priority" mode, then by value. */
+export const compareYield = (a: Yield, b: Yield): number => {
+  for (const tier of TIERS) {
+    const diff = b.tierChance[tier] - a.tierChance[tier];
+    if (Math.abs(diff) > TIE) return diff;
+  }
+  return b.value - a.value;
 };
 
 export interface AreaPlan {
@@ -217,10 +267,7 @@ export interface AreaPlan {
   relics: Relic[];
   missing: Relic[];
   wantedMissing: Relic[];
-  /** Expected value per Destiny Fruit. */
-  valuePerFruit: number;
-  /** Chance per fruit of a new wanted relic. */
-  newChancePerFruit: number;
+  perFruit: Yield;
 }
 
 /**
@@ -229,7 +276,7 @@ export interface AreaPlan {
  */
 export const planAreas = (kingdom: Kingdom, ctx: ValueContext): AreaPlan[] => {
   const kingdomRelics = relicsOf(kingdom);
-  const mythic = poolStats(kingdomRelics.filter((r) => r.rarity === "mythic"), ctx);
+  const mythic = poolYield(kingdomRelics.filter((r) => r.rarity === "mythic"), FRUIT_RELIC_RATE.mythic, ctx);
   const areas = [...new Set(kingdomRelics.flatMap((r) => (r.area === null ? [] : [r.area])))].sort((a, b) => a - b);
 
   return areas
@@ -237,58 +284,36 @@ export const planAreas = (kingdom: Kingdom, ctx: ValueContext): AreaPlan[] => {
       const relics = kingdomRelics.filter((r) => r.area === area);
       const missing = relics.filter((r) => !ctx.owned.has(r.id));
       const wantedMissing = missing.filter((r) => relicValue(r, ctx) > 0);
-      const valuePerFruit =
-        relics.reduce((sum, r) => sum + FRUIT_RELIC_RATE[r.rarity] * relicValue(r, ctx), 0) +
-        FRUIT_RELIC_RATE.mythic * mythic.avgValue;
-      const newChancePerFruit =
-        wantedMissing.reduce((sum, r) => sum + FRUIT_RELIC_RATE[r.rarity], 0) +
-        FRUIT_RELIC_RATE.mythic * mythic.newChance;
-      return { kingdom, area, relics, missing, wantedMissing, valuePerFruit, newChancePerFruit };
+      const perFruit = relics.reduce((acc, r) => addYield(acc, relicYield(r, FRUIT_RELIC_RATE[r.rarity], ctx)), mythic);
+      return { kingdom, area, relics, missing, wantedMissing, perFruit };
     })
-    .sort((a, b) => b.valuePerFruit - a.valuePerFruit || a.area - b.area);
+    .sort((a, b) => compareYield(a.perFruit, b.perFruit) || a.area - b.area);
 };
 
 export interface PullPlan {
   kingdom: Kingdom;
   element: Element | null;
-  valuePerPull: number;
-  newChancePerPull: number;
+  perPull: Yield;
 }
 
-const planPull = (
-  rates: Partial<Record<Rarity, number>>,
-  pool: readonly Relic[],
-  ctx: ValueContext,
-): Pick<PullPlan, "valuePerPull" | "newChancePerPull"> =>
+const pullYield = (rates: Partial<Record<Rarity, number>>, pool: readonly Relic[], ctx: ValueContext): Yield =>
   RARITIES.reduce(
-    (acc, rarity) => {
-      const rate = rates[rarity] ?? 0;
-      if (rate === 0) return acc;
-      const stats = poolStats(pool.filter((r) => r.rarity === rarity), ctx);
-      return {
-        valuePerPull: acc.valuePerPull + rate * stats.avgValue,
-        newChancePerPull: acc.newChancePerPull + rate * stats.newChance,
-      };
-    },
-    { valuePerPull: 0, newChancePerPull: 0 },
+    (acc, rarity) => addYield(acc, poolYield(pool.filter((r) => r.rarity === rarity), rates[rarity] ?? 0, ctx)),
+    EMPTY_YIELD,
   );
 
+const byYield = (a: PullPlan, b: PullPlan): number => compareYield(a.perPull, b.perPull);
+
 export const planBanner = (banner: Banner, ctx: ValueContext): PullPlan[] =>
-  KINGDOMS.map((kingdom) => ({ kingdom, element: null, ...planPull(banner.rates, relicsOf(kingdom), ctx) })).sort(
-    (a, b) => b.valuePerPull - a.valuePerPull,
-  );
+  KINGDOMS.map((kingdom) => ({ kingdom, element: null, perPull: pullYield(banner.rates, relicsOf(kingdom), ctx) })).sort(byYield);
 
 export const planElemental = (ctx: ValueContext): PullPlan[] =>
   KINGDOMS.flatMap((kingdom) =>
     ELEMENTS.map((element) => ({
       kingdom,
       element,
-      ...planPull(
-        ELEMENTAL_RATES,
-        relicsOf(kingdom).filter((r) => r.element === element),
-        ctx,
-      ),
+      perPull: pullYield(ELEMENTAL_RATES, relicsOf(kingdom).filter((r) => r.element === element), ctx),
     })),
-  ).sort((a, b) => b.valuePerPull - a.valuePerPull);
+  ).sort(byYield);
 
 export const formatPercent = (value: number, digits = 2): string => `${(value * 100).toFixed(digits)}%`;

@@ -112,10 +112,10 @@ export const en: Dictionary = {
       element: "Element",
       allElements: "(none = all elements)",
       options: "Stats",
-      statGroupAria: "Main stat group",
-      allGroups: "All groups",
-      mainStatAria: "Main stat",
-      allMainStats: "All main stats",
+      mainStatAria: "Main stats (pick several)",
+      allMainStats: "Main stat: all",
+      mainStatsCount: (n: number) => `${n} main stats`,
+      clearMainStats: "Clear main stats",
       elementStatAria: "Element stat",
       elementStatAll: "Element stat: all",
       tierAria: "Class priority",
@@ -159,8 +159,8 @@ export const en: Dictionary = {
     recs: {
       fruitTitle: "🍎 Destiny Fruit: best zones (all kingdoms)",
       fruitHint:
-        "Chance to get at least one new matching relic from 100 fruits, with that zone's Goddess Statue unlocked (rates per fruit: rare 1.6%, epic 0.5%, legendary 0.15%, mythic 0.03% from the whole kingdom)",
-      noneLeft: "No zone has any matching relic left 🎉",
+        "Chance to get at least one new wanted relic from 100 fruits, with that zone's Goddess Statue unlocked (rates per fruit: rare 1.6%, epic 0.5%, legendary 0.15%, mythic 0.03% from the whole kingdom)",
+      noneLeft: "No zone has any wanted relic left 🎉",
       cardsTitle: "🃏 Where to open cards",
       cardsHint:
         "Card colors can't substitute for each other, so kingdoms are ranked per color (only full relics count; the rest of each pull is shards)",
@@ -169,7 +169,15 @@ export const en: Dictionary = {
       done: "Complete",
       missingFiltered: (n: number) => `${n} missing (filtered out)`,
       per100: "/ 100 fruits",
-      missingValue: (n: number, value: string) => `${n} missing · value ${value}`,
+      missing: (n: number) => `${n} missing`,
+      modeTitle: "Rank fruits and cards by",
+      modes: { count: "Most new relics", priority: "Class / filters" },
+      modeHints: {
+        count: "Every missing relic counts the same, ignoring filters and class — maximizes the chance of anything new",
+        priority:
+          "Only relics that pass the filters count, ranked by chance of tier S first, then A, then B (without a class, ranked by rarity)",
+      },
+      tierChanceAria: (tier: string, chance: string) => `Tier ${tier}: ${chance}`,
       recommended: "Best",
       newPer10: "new / 10 pulls",
     },
